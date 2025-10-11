@@ -1,15 +1,31 @@
-[gd_scene load_steps=4 format=3 uid="uid://ci3xnlj38xq77"]
+[gd_scene load_steps=8 format=3 uid="uid://ci3xnlj38xq77"]
 
 [ext_resource type="Script" uid="uid://cg5y5pns27pt6" path="res://scripts/player.gd" id="1_xo3ru"]
 [ext_resource type="PackedScene" uid="uid://bmclm80i4s8fu" path="res://assets/charecter.glb" id="2_hjaqi"]
+[ext_resource type="Script" uid="uid://dkxrb70sciloq" path="res://scripts/camera.gd" id="3_ct4mp"]
+[ext_resource type="PackedScene" uid="uid://7le3sy1gecqo" path="res://assets/charecter.fbx" id="3_fvtld"]
+[ext_resource type="PackedScene" uid="uid://c5uchigyrvuo7" path="res://scene/flamethrower.tscn" id="4_s4jxa"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fvtld"]
+
+[sub_resource type="Environment" id="Environment_s4jxa"]
+background_mode = 3
+ssil_enabled = true
+fog_enabled = true
+fog_light_energy = 0.37
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_xo3ru")
 
 [node name="Root Scene" parent="." instance=ExtResource("2_hjaqi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="gun" type="Node3D" parent="Root Scene"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.3448125, 1.1999975, 0)
+
+[node name="Flamethrower" parent="Root Scene/gun" instance=ExtResource("4_s4jxa")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -0.446939, 0, 0)
+visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape3D_fvtld")
@@ -18,9 +34,14 @@ shape = SubResource("CapsuleShape3D_fvtld")
 
 [node name="Camera3D" type="Camera3D" parent="camerapivot"]
 transform = Transform3D(-0.7071068, -0.5, 0.5, 0, 0.7071068, 0.70710677, -0.7071068, 0.5, -0.5, 8.308575, 12.757393, -7.7948074)
+top_level = true
 projection = 1
 size = 15.0
+script = ExtResource("3_ct4mp")
 
-[node name="gun" type="Node3D" parent="."]
+[node name="charecter" parent="." instance=ExtResource("3_fvtld")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+visible = false
 
-[node name="gun" type="Node3D" parent="gun"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_s4jxa")

@@ -10,10 +10,10 @@ extends Node3D
 
 
 @onready var muzzle: Node3D = $muzzle
-@onready var particles: GPUParticles3D = $particles
+@onready var particles: GPUParticles3D = $flame
 @onready var smoke_particles: GPUParticles3D = $smoke
 @onready var flame_light: OmniLight3D = null
-@onready var audio: AudioStreamPlayer3D = $AudioPlayer
+@onready var audio: AudioStreamPlayer = $AudioPlayer
 
 var _firing: bool = false
 var _tick_acc: float = 0.0
@@ -55,17 +55,31 @@ func _stop_visuals():
 		audio.stop()
 
 func _physics_process(delta: float) -> void:
-	if not _firing:
+	if Input.is_action_pressed("fire"):
+		start_firing()
+	else:
+		stop_firing()
+	#_firing =true
+	#if not _firing:
 		# optionally still apply lingering burning effects to targets elsewhere
-		return
+		#return
 
-	_tick_acc += delta
-	# sample damage at fixed tick rate for stable DPS
-	if _tick_acc >= fire_tick_rate:
-		var steps = int(_tick_acc / fire_tick_rate)
-		for i in range(steps):
-			_fire_once(fire_tick_rate)
-		_tick_acc = int(_tick_acc) % int(fire_tick_rate)
+	#_tick_acc += delta
+	## sample damage at fixed tick rate for stable DPS
+	#if _tick_acc >= fire_tick_rate:
+		#var steps = int(_tick_acc / fire_tick_rate)
+		#for i in range(steps):
+			#_fire_once(fire_tick_rate)
+		#_tick_acc = int(_tick_acc) % max(1,int(fire_tick_rate))
+	#_firing =false
+#func _input(event: InputEvent) -> void:
+	#if event is InputEventMouse and event.button_index == MOUSE_BUTTON_LEFT:
+		#print("clicked")
+		#_firing = true
+	#else:
+		#_firing = true
+		
+
 
 # single sampling pass: cast many short raycasts inside cone and apply damage
 func _fire_once(sample_dt: float) -> void:
@@ -117,12 +131,13 @@ func _random_cone_direction(forward: Vector3, cone_deg: float) -> Vector3:
 		return local_dir
 	var angle = acos(clamp(Vector3(0,0,1).dot(forward), -1.0, 1.0))
 	var q = Quaternion(rot.normalized(), angle)
-	return (q.xform(local_dir)).normalized()
+	return (q * local_dir).normalized()
 
 func _apply_damage_to(collider: Object, sample_dt: float) -> void:
 	# If collider has `apply_damage(amount)` method, call it.
 	# We scale damage by sample_dt to make DPS stable.
 	var dmg = damage_per_second * sample_dt
+	return
 	if "apply_damage" in collider:
 		collider.apply_damage(dmg)
 	# If collider exposes ignite() or start_burning(), call with chance

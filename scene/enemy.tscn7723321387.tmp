@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://dn8316yg50xvj"]
+
+[ext_resource type="Script" uid="uid://dcpjcau0eeien" path="res://scripts/enemy.gd" id="1_h08p8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vufel"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vufel"]
+material = SubResource("StandardMaterial3D_vufel")
+radius = 0.25
+height = 1.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h08p8"]
+radius = 0.25
+height = 1.0
+
+[node name="Enemy" type="CharacterBody3D"]
+script = ExtResource("1_h08p8")
+speed = null
+attack_range = null
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_vufel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_h08p8")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="."]

@@ -1,0 +1,51 @@
+[gd_scene load_steps=6 format=3 uid="uid://dn8316yg50xvj"]
+
+[ext_resource type="Script" uid="uid://dcpjcau0eeien" path="res://scripts/enemy.gd" id="1_h08p8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vufel"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vufel"]
+material = SubResource("StandardMaterial3D_vufel")
+radius = 0.25
+height = 1.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h08p8"]
+height = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h08p8"]
+size = Vector3(8, 8, 8)
+
+[node name="Enemy" type="CharacterBody3D" groups=["enemy"]]
+collision_layer = 2
+script = ExtResource("1_h08p8")
+attack_range = 0.5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_vufel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_h08p8")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+debug_enabled = true
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="."]
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_h08p8")
+
+[node name="Area3D2" type="Area3D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2"]
+shape = SubResource("CapsuleShape3D_h08p8")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
+[connection signal="body_entered" from="Area3D2" to="." method="_on_area_3d_2_body_entered"]
