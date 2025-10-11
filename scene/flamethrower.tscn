@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://c5uchigyrvuo7"]
+
+[ext_resource type="Script" uid="uid://d3vlle7issrj" path="res://scripts/flamethrower.gd" id="1_4y55p"]
+[ext_resource type="PackedScene" uid="uid://dbugdbe3ik6cj" path="res://assets/gun/Flamethrower.fbx" id="1_oqkvt"]
+
+[node name="Flamethrower" type="Node3D"]
+script = ExtResource("1_4y55p")
+
+[node name="Flamethrower" parent="." instance=ExtResource("1_oqkvt")]
+
+[node name="muzzle" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08260367, 0.0097045, 0)
+
+[node name="flame" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.082973905, 0.009984277, 0)
+
+[node name="smoke" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08447917, 0.010322109, 0)
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]

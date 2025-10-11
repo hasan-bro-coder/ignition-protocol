@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://clthugel6q6vh"
+path="res://.godot/imported/Alien Shooter Soundtrack - Menu Theme.mp3-86eff4707c1190ae1b45274ca3c8dacd.mp3str"
+
+[deps]
+
+source_file="res://assets/music/Alien Shooter Soundtrack - Menu Theme.mp3"
+dest_files=["res://.godot/imported/Alien Shooter Soundtrack - Menu Theme.mp3-86eff4707c1190ae1b45274ca3c8dacd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
