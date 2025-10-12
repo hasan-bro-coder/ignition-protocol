@@ -31,6 +31,7 @@ shape = SubResource("CapsuleShape3D_h08p8")
 debug_enabled = true
 
 [node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="."]
+size = Vector3(0.5, 2, 0.5)
 
 [node name="Area3D" type="Area3D" parent="."]
 collision_layer = 3

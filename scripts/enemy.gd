@@ -5,8 +5,8 @@ extends CharacterBody3D
 @onready var detection_area: Area3D = $Area3D
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var soft_collision_area: Area3D = $Area3D2
-@export var soft_collision_strength := 3.0
-@export var soft_collision_falloff := 1.0
+@export var soft_collision_strength := 5.0
+@export var soft_collision_falloff := 0.1
 enum State { IDLE, CHASE, ATTACK }
 var state: State = State.IDLE
 

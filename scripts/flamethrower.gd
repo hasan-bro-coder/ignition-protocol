@@ -11,6 +11,7 @@ extends Node3D
 
 @onready var muzzle: Node3D = $muzzle
 @onready var particles: GPUParticles3D = $flame
+@onready var particles2: GPUParticles3D = $flame
 @onready var smoke_particles: GPUParticles3D = $smoke
 @onready var flame_light: OmniLight3D = null
 @onready var audio: AudioStreamPlayer = $AudioPlayer
@@ -35,8 +36,8 @@ func stop_firing():
 	_stop_visuals()
 
 func _start_visuals():
-	if particles:
-		particles.emitting = true
+	particles.emitting = true
+	particles2.emitting = true
 	if smoke_particles:
 		smoke_particles.emitting = true
 	if flame_light:
@@ -44,9 +45,39 @@ func _start_visuals():
 	if audio:
 		audio.play()
 
+
+@onready var flame_audio: AudioStreamPlayer = $AudioPlayer
+@export var flame_sounds: Array[Resource] = [preload("uid://pbr6u5c03v70"),preload("uid://ba2vnwubvvajy"),preload("uid://dq38wbsy20l2s")]  
+var last_sound_index: int = -1
+
+
+
+
+func _play_next_flame_sound() -> void:
+	if flame_sounds.is_empty() || flame_audio.playing:
+		return
+
+	# Choose a random index not equal to last_sound_index
+	var new_index = randi() % flame_sounds.size()
+	while new_index == last_sound_index and flame_sounds.size() > 1:
+		new_index = randi() % flame_sounds.size()
+
+	last_sound_index = new_index
+	flame_audio.stream = flame_sounds[new_index]
+	flame_audio.play()
+
+	# Connect to finished signal so it loops with a different sound
+	#flame_audio.finished.disconnect_all() # prevent duplicate connections
+	flame_audio.finished.connect(_on_flame_sound_finished)
+	
+
+func _on_flame_sound_finished() -> void:
+	if _firing:
+		_play_next_flame_sound()
+
 func _stop_visuals():
-	if particles:
-		particles.emitting = false
+	particles.emitting = false
+	particles2.emitting = false
 	if smoke_particles:
 		smoke_particles.emitting = false
 	if flame_light:
@@ -57,8 +88,11 @@ func _stop_visuals():
 func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("fire"):
 		start_firing()
+		_play_next_flame_sound()
 	else:
 		stop_firing()
+		if flame_audio.playing:
+			flame_audio.stop()
 	#_firing =true
 	#if not _firing:
 		# optionally still apply lingering burning effects to targets elsewhere
