@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://dy3jxuyeee2lb"]
+
+[ext_resource type="Shader" uid="uid://cygeclt7lpj0o" path="res://scripts/shader/bombPlanter.gdshader" id="1_ml8fn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5meke"]
+render_priority = 0
+shader = ExtResource("1_ml8fn")
+shader_parameter/line_color = Color(0.9647059, 0, 0, 1)
+shader_parameter/line_width = 0.005
+shader_parameter/line_blur = 0.2
+shader_parameter/line_speed = 0.02
+shader_parameter/straight_lines = true
+shader_parameter/interrupt_width = 0.5
+shader_parameter/interrupt_blur = 0.25
+shader_parameter/interrupt_speed = 0.2
+shader_parameter/glow_color = Color(1, 0.6075445, 0.56473416, 1)
+shader_parameter/glow_itensity = 4.5
+shader_parameter/glow_amount = 4.5
+shader_parameter/flickering = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_ml8fn"]
+material = SubResource("ShaderMaterial_5meke")
+size = Vector3(0.8, 1, 0.6)
+
+[node name="BombPlanter" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_ml8fn")

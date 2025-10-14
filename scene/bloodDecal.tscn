@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://dv145t585dnsc"]
+
+[ext_resource type="Texture2D" uid="uid://ccvw7wjpvlkuh" path="res://assets/texture/blood.png" id="1_3k26v"]
+
+[node name="Decal" type="Decal"]
+size = Vector3(0.5, 0.5, 0.5)
+texture_albedo = ExtResource("1_3k26v")
