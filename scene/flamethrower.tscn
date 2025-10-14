@@ -28,6 +28,7 @@ point_count = 3
 curve = SubResource("Curve_m54pe")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tr2v4"]
+particle_flag_align_y = true
 particle_flag_rotate_y = true
 angle_min = -44.99999
 angle_max = 45.00001
@@ -39,6 +40,9 @@ scale_curve = SubResource("CurveTexture_tr2v4")
 color = Color(0.6994782, 0.39098406, 0, 1)
 color_ramp = SubResource("GradientTexture1D_tr2v4")
 emission_curve = SubResource("CurveTexture_m54pe")
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4y55p"]
 transparency = 1
@@ -94,7 +98,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34876546, 0.04626116, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3491357, 0.04654094, 0)
 emitting = false
 amount = 500
-sub_emitter = NodePath("../smoke")
 speed_scale = 2.0
 randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_tr2v4")
@@ -116,5 +119,5 @@ collision_layer = 3
 collision_mask = 3
 
 [node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="Area3D"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.21231216, 0.2593938, -0.36860725)
-polygon = PackedVector2Array(0, 0.345, 0, 0.492, -1.5389059, 0.8950021, -1.5531447, -0.15340576)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.09593612, -0.141352, -0.36860725)
+polygon = PackedVector2Array(0, 0.345, 0, 0.492, -2.1660464, 1.1444477, -2.1528378, -0.7047006)

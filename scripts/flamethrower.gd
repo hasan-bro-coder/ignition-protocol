@@ -15,19 +15,24 @@ extends Node3D
 @onready var smoke_particles: GPUParticles3D = $smoke
 @onready var flame_light: OmniLight3D = null
 @onready var audio: AudioStreamPlayer = $AudioPlayer
+@onready var damagearea: Area3D = $Area3D
 
 var _firing: bool = false
 var _tick_acc: float = 0.0
 
 func _ready():
 	# Ensure off at start
+	_start_visuals()
 	_stop_visuals()
-
+	
+		
 func start_firing():
 	if _firing:
 		return
 	_firing = true
 	_start_visuals()
+	
+	
 
 func stop_firing():
 	if not _firing:
@@ -89,6 +94,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("fire"):
 		start_firing()
 		_play_next_flame_sound()
+		for body in damagearea.get_overlapping_bodies():
+			if body.is_in_group("enemy"):
+				
+				body.burn()
+				body.damage(10)
 	else:
 		stop_firing()
 		if flame_audio.playing:

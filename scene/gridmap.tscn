@@ -371,6 +371,9 @@ skeleton = NodePath("")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="wall/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_bj8lm")
 
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="wall/StaticBody3D"]
+size = Vector3(0.5, 3, 0.5)
+
 [node name="corner" type="MeshInstance3D" parent="."]
 mesh = SubResource("ArrayMesh_h2di5")
 skeleton = NodePath("")
@@ -379,6 +382,9 @@ skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="corner/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_dx2mi")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="corner/StaticBody3D"]
+size = Vector3(0.5, 4, 0.5)
 
 [node name="door" type="MeshInstance3D" parent="."]
 mesh = SubResource("ArrayMesh_csjnd")

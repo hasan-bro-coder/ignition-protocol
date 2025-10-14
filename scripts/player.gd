@@ -6,10 +6,12 @@ const JUMP_VELOCITY = 4.5
 @onready var camera: Camera3D = $camerapivot/Camera3D
 @onready var anim: AnimationPlayer = $mesh/AnimationPlayer
 @onready var mesh: Node3D = $mesh
+@onready var walksound: AudioStreamPlayer = $AudioStreamPlayer
+@onready var health_bar: ProgressBar = $CanvasLayer/Control/ProgressBar
 
 @export var ground_y: float = 0.0
 @export var rotate_speed: float = 12.0
-
+var health = 100
 enum Looking {
 	FORWARD,
 	BACKWARD,
@@ -45,21 +47,32 @@ func play_leg_animation(look_dir: int, move_dir: int) -> void:
 	# If not moving, stop animation
 	if move_dir == -1:
 		anim.stop()
+		walksound.stop()
 		return
+	if !walksound.playing:
+		walksound.play()
 	
 	# Calculate relative direction (where we're moving relative to where we're looking)
 	var relative_dir = (move_dir - look_dir + 8) % 8
+	print(move_dir,look_dir)
+		
 	
 	# Map to 4 animations based on relative direction
-	match relative_dir:
-		0, 1:  # Moving forward or forward-right relative to look
-			anim.play("forward")
-		2, 3:  # Moving right or back-right relative to look
-			anim.play("right")
-		4, 5:  # Moving backward or back-left relative to look
+	match [move_dir,look_dir]:
+		[6,6],[2,2]:
 			anim.play("backward")
-		6, 7:  # Moving left or forward-left relative to look
-			anim.play("left")
+		[2,6],[6,2]: 
+			anim.play("forward")
+		_:
+			match relative_dir:
+				0, 1:  # Moving forward or forward-right relative to look
+					anim.play("forward")
+				2,3:  # Moving right or back-right relative to look
+					anim.play("right")
+				4, 5:  # Moving backward or back-left relative to look
+					anim.play("backward")
+				6, 7:  # Moving left or forward-left relative to look
+					anim.play("left")
 
 func _physics_process(delta: float) -> void:
 	# Gravity
@@ -113,6 +126,10 @@ func _physics_process(delta: float) -> void:
 	var move_dir = get_move_direction(input_dir)
 	play_leg_animation(look_dir, move_dir)
 
+func damage():
+	health -= 10
+	health_bar.value = health
+
 func _handle_aim_towards_mouse(delta: float) -> void:
 	# Raycast from camera through mouse to find a point to look at.
 	# Prefer hitting world geometry; fallback to a horizontal plane at ground_y.
@@ -142,7 +159,8 @@ func _handle_aim_towards_mouse(delta: float) -> void:
 	var target_rot_y = atan2(-look_dir.x, -look_dir.z)  # Godot forward = -Z
 	# Smoothly interpolate current yaw toward target
 	var current_rot = rotation
-	var new_yaw = lerp_angle(current_rot.y, target_rot_y, clamp(rotate_speed * delta, 0, 1))
+	var new_yaw = target_rot_y
+	#lerp_angle(current_rot.y, target_rot_y, clamp(rotate_speed * delta, 0.5, 1))
 	rotation = Vector3(current_rot.x, new_yaw, current_rot.z)
 	# Flamethrower input (hold to fire)
 	#if Input.is_action_pressed("fire"):

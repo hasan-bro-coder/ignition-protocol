@@ -1,6 +1,7 @@
-[gd_scene load_steps=18 format=3 uid="uid://dn8316yg50xvj"]
+[gd_scene load_steps=22 format=3 uid="uid://dn8316yg50xvj"]
 
 [ext_resource type="Script" uid="uid://dcpjcau0eeien" path="res://scripts/enemy.gd" id="1_h08p8"]
+[ext_resource type="PackedScene" uid="uid://cke2kc7aijwmt" path="res://assets/enemy.blend" id="2_f87vc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vufel"]
 albedo_color = Color(1, 0, 0, 1)
@@ -10,11 +11,23 @@ material = SubResource("StandardMaterial3D_vufel")
 radius = 0.25
 height = 1.0
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h08p8"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h08p8"]
+albedo_color = Color(0.27265528, 0.2726553, 0.2726553, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_f87vc"]
+material = SubResource("StandardMaterial3D_h08p8")
+radius = 0.25
+height = 1.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f87vc"]
+radius = 0.25
 height = 1.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h08p8"]
 size = Vector3(8, 8, 8)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h08p8"]
+height = 1.0
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h08p8"]
 direction = Vector3(0, 1, 0)
@@ -73,14 +86,24 @@ height = 0.2
 
 [node name="Enemy" type="CharacterBody3D" groups=["enemy"]]
 collision_layer = 2
+collision_mask = 3
 script = ExtResource("1_h08p8")
-attack_range = 0.5
+use_navigation = false
+
+[node name="enemy" parent="." instance=ExtResource("2_f87vc")]
+transform = Transform3D(0.29999998, 0, 0, 0, 0.29999998, 0, 0, 0, 0.29999998, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+visible = false
 mesh = SubResource("CapsuleMesh_vufel")
 
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_f87vc")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = SubResource("CapsuleShape3D_h08p8")
+shape = SubResource("CapsuleShape3D_f87vc")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 debug_enabled = true
@@ -98,12 +121,13 @@ shape = SubResource("BoxShape3D_h08p8")
 [node name="Area3D2" type="Area3D" parent="."]
 collision_layer = 3
 collision_mask = 3
+monitoring = false
+monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2"]
 shape = SubResource("CapsuleShape3D_h08p8")
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="."]
-visible = false
 emitting = false
 amount = 40
 lifetime = 4.0

@@ -1,25 +1,49 @@
 extends CharacterBody3D
 
 @export var speed := 3.0
-@export var attack_range := 1.5
-@onready var detection_area: Area3D = $Area3D
-@onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
-@onready var soft_collision_area: Area3D = $Area3D2
+@export var attack_range := 1
+@export var use_navigation := true  # toggle between nav and direct chasing
 @export var soft_collision_strength := 5.0
 @export var soft_collision_falloff := 0.1
+@export var health: float = 100.0
+@export var burn_dps_default: float = 7.0
+@export var burn_duration_default: float = 4.0
+
+@onready var detection_area: Area3D = $Area3D
+@onready var soft_collision_area: Area3D = $Area3D2
+@onready var mesh = $enemy
+@onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
+@onready var particles: GPUParticles3D = $GPUParticles3D
+@onready var smoke: GPUParticles3D = $smoke
+
+const BLOOD_DECAL = preload("uid://dv145t585dnsc")
+
 enum State { IDLE, CHASE, ATTACK }
 var state: State = State.IDLE
-
 var player: Node3D
+var burn_timer := 0.0
+var burn_dps := 0.0
+var died := false
 
 func _ready() -> void:
 	player = Global.player
-
-
-	# Optional: random idle delay or patrol setup here
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
 
+
 func _physics_process(delta: float) -> void:
+	
+	
+	if died:
+		return
+
+	# burn effect
+	if burn_timer > 0.0:
+		health -= burn_dps * delta
+		burn_timer -= delta
+		if burn_timer <= 0.0:
+			burn_dps = 0.0
+		_check_death()
+
 	match state:
 		State.IDLE:
 			_process_idle(delta)
@@ -28,17 +52,18 @@ func _physics_process(delta: float) -> void:
 		State.ATTACK:
 			_process_attack(delta)
 
+	_apply_soft_collision(delta)
+	if not is_on_floor():
+		velocity.y -= 1000 * delta
+	move_and_slide()
+
+
+# --- States ---
 
 func _process_idle(delta: float) -> void:
-	# If global says player spotted, chase too
 	if Global.player_spotted and player:
 		state = State.CHASE
-		return
-
-	# Otherwise idle or patrol here
-	velocity = Vector3.ZERO
-	_apply_soft_collision(delta)
-	move_and_slide()
+		nav_agent.set_target_position(player.global_position)
 
 
 func _process_chase(delta: float) -> void:
@@ -46,25 +71,34 @@ func _process_chase(delta: float) -> void:
 		state = State.IDLE
 		return
 
-	var distance = global_position.distance_to(player.global_position)
-
-	# If player within attack range
+	mesh.look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z), Vector3.UP)
+	mesh.rotation_degrees.y += 90
+	var distance := global_position.distance_to(player.global_position)
 	if distance < attack_range:
 		state = State.ATTACK
 		return
 
-	# Update destination if needed
-	nav_agent.set_target_position(player.global_position)
+	var direction := Vector3.ZERO
 
-	if nav_agent.is_navigation_finished():
-		return
-
-	var next_path_pos = nav_agent.get_next_path_position()
-	var direction = (next_path_pos - global_position).normalized()
+	if use_navigation:
+		# only update path occasionally for performance
+		if nav_agent.is_navigation_finished() or nav_agent.distance_to_target() > 1.0:
+			nav_agent.set_target_position(player.global_position)
+		if not nav_agent.is_navigation_finished():
+			direction = (nav_agent.get_next_path_position() - global_position).normalized()
+	else:
+		# simple chase if line of sight is clear
+		#var space_state = get_world_3d().direct_space_state
+		#var result = space_state.intersect_ray(
+			#global_position,
+			#player.global_position,
+			#[self],
+			#collision_mask
+		#)
+		#if not result or result.get("collider") == player:
+		direction = (player.global_position - global_position).normalized()
 
 	velocity = direction * speed
-	_apply_soft_collision(delta)
-	move_and_slide()
 
 
 func _process_attack(delta: float) -> void:
@@ -72,68 +106,103 @@ func _process_attack(delta: float) -> void:
 		state = State.IDLE
 		return
 
-	var distance = global_position.distance_to(player.global_position)
-	if distance > attack_range * 1.2:
+	var distance := global_position.distance_to(player.global_position)
+	if distance > attack_range:
 		state = State.CHASE
 		return
 
-	# Face player
 	look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z), Vector3.UP)
-
-	# Perform attack logic (e.g., reduce HP, spawn particles, play anim)
-	print("Attacking player!")
+	
 	velocity = Vector3.ZERO
-	_apply_soft_collision(delta)
-	move_and_slide()
+	player.damage()
+	#print("Attacking player!")
 
 
-# --- Signals ---
+# --- Damage and burning ---
+
+func damage(amount: float) -> void:
+	if died:
+		return
+	health -= amount
+	_check_death()
+
+
+func burn(amount_per_second: float = burn_dps_default, duration: float = burn_duration_default) -> void:
+	if amount_per_second > burn_dps:
+		burn_dps = amount_per_second
+	burn_timer = max(burn_timer, duration)
+
+
+func _check_death() -> void:
+	if health <= 0.0 and not died:
+		_die()
+
+
+# --- Death handling ---
+
+func maked_decal():
+	var b: Node3D = BLOOD_DECAL.instantiate()
+	get_parent().add_child(b)
+	var m:MeshInstance3D = $MeshInstance3D2.duplicate()
+	get_parent().add_child(m)
+	m.global_position = global_position
+	m.show()
+	b.top_level = true
+	b.global_position = global_position + Vector3(randf_range(-0.5, 0.5), -0.5, randf_range(-0.5, 0.5))
+
+
+func _die() -> void:
+	died = true
+	mesh.hide()
+	particles.emitting = true
+	smoke.emitting = true
+
+	for i in range(5):
+		maked_decal()
+
+	#await particles.finished
+	await smoke.finished
+	queue_free()
+
+
+# --- Utility / signals ---
+
+func _on_velocity_computed(safe_velocity: Vector3) -> void:
+	if use_navigation:
+		velocity = safe_velocity
+
+
+func _apply_soft_collision(delta: float) -> void:
+	if !use_navigation:
+		return
+	var push := Vector3.ZERO
+	var count := 0
+	for body in soft_collision_area.get_overlapping_bodies():
+		if body == self or not body.is_in_group("enemy"):
+			continue
+		var dir := global_position - body.global_position
+		var dist := dir.length()
+		if dist == 0.0:
+			continue
+		dir /= dist
+		var strength:float = (1.0 - clamp(dist / 2.0, 0.0, 1.0))
+		strength = pow(strength, soft_collision_falloff)
+		push += dir * strength
+		count += 1
+
+	if count > 0:
+		velocity += (push / count) * soft_collision_strength
+
+
+# --- Detection area ---
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body == Global.player:
 		Global.player_spotted = true
 		state = State.CHASE
+		nav_agent.set_target_position(player.global_position)
 
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
-	# Only stop chasing if global alert is false
 	if body == Global.player and not Global.player_spotted:
 		state = State.IDLE
-
-
-func _on_velocity_computed(safe_velocity: Vector3) -> void:
-	velocity = safe_velocity
-	move_and_slide()
-
-func _apply_soft_collision(delta: float) -> void:
-	
-	var push := Vector3.ZERO
-	var overlap_count := 0
-
-	for body in soft_collision_area.get_overlapping_bodies():
-		if body == self:
-			continue
-		if not body.is_in_group("enemy"):
-			continue
-
-		var dir = global_position - body.global_position
-		var dist = dir.length()
-		if dist == 0:
-			continue
-
-		dir = dir.normalized()
-
-		var radius = 2
-		var push_strength = (1.0 - clamp(dist / radius, 0.0, 1.0))
-		push_strength = pow(push_strength, soft_collision_falloff)
-
-		push += dir * push_strength
-		overlap_count += 1
-
-	if overlap_count > 0:
-		push /= overlap_count
-		velocity += push * soft_collision_strength 
-
-func _on_area_3d_2_body_entered(body: Node3D) -> void:
-	_apply_soft_collision(1)
-	pass # Replace with function body.

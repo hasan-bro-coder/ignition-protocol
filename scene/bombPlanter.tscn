@@ -1,6 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://dy3jxuyeee2lb"]
+[gd_scene load_steps=9 format=3 uid="uid://dy3jxuyeee2lb"]
 
+[ext_resource type="Script" uid="uid://bqk6ppwypmup4" path="res://scripts/bomb_planter.gd" id="1_lwe4w"]
 [ext_resource type="Shader" uid="uid://cygeclt7lpj0o" path="res://scripts/shader/bombPlanter.gdshader" id="1_ml8fn"]
+[ext_resource type="PackedScene" uid="uid://bwoir383pxv5x" path="res://scene/bomb.tscn" id="2_lolee"]
+[ext_resource type="FontFile" uid="uid://8mym5gmjw7bp" path="res://assets/font/BBHSansBogle-Regular.ttf" id="4_lolee"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5meke"]
 render_priority = 0
@@ -8,21 +11,50 @@ shader = ExtResource("1_ml8fn")
 shader_parameter/line_color = Color(0.9647059, 0, 0, 1)
 shader_parameter/line_width = 0.005
 shader_parameter/line_blur = 0.2
-shader_parameter/line_speed = 0.02
+shader_parameter/line_speed = 0.14000005414999994
 shader_parameter/straight_lines = true
-shader_parameter/interrupt_width = 0.5
-shader_parameter/interrupt_blur = 0.25
+shader_parameter/interrupt_width = 1.0
+shader_parameter/interrupt_blur = 0.5600000266
 shader_parameter/interrupt_speed = 0.2
 shader_parameter/glow_color = Color(1, 0.6075445, 0.56473416, 1)
-shader_parameter/glow_itensity = 4.5
-shader_parameter/glow_amount = 4.5
-shader_parameter/flickering = 0.55
+shader_parameter/glow_itensity = 20.0
+shader_parameter/glow_amount = 0.0
+shader_parameter/flickering = 0.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_ml8fn"]
 material = SubResource("ShaderMaterial_5meke")
 size = Vector3(0.8, 1, 0.6)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_qga4j"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_nq5gf"]
+font = ExtResource("4_lolee")
+font_size = 30
+
 [node name="BombPlanter" type="Node3D"]
+script = ExtResource("1_lwe4w")
+bomb_scene = ExtResource("2_lolee")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("BoxMesh_ml8fn")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_qga4j")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="timer" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "5.0"
+label_settings = SubResource("LabelSettings_nq5gf")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

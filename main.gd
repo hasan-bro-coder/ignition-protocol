@@ -1,7 +1,7 @@
 extends Node3D
 
-@onready var mouse: Sprite2D = $Mouse
-
+@onready var sprite_2d: Sprite2D = $CanvasLayer/Mouse
+var tilt = 25.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#$NavigationRegion3D.bake_navigation_mesh()
@@ -11,17 +11,16 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 
-	var mouse = get_global_mouse_position()
-
-	var diff = mouse.x - sprite_2d.global_position.x
-	if diff > 25.0:
-		sprite_2d.rotation_degrees = lerp(sprite_2d.rotation_degrees,tilt,delta * 20)
-	elif diff < -25.0:
-		sprite_2d.rotation_degrees = lerp(sprite_2d.rotation_degrees,-tilt,delta * 20)
+	var mouse = get_viewport().get_mouse_position()
+#
+	var diff = mouse.x - sprite_2d.position.x
+	if diff > 15.0:
+		sprite_2d.rotation_degrees = lerp(sprite_2d.rotation_degrees,tilt,delta * 50)
+	elif diff < -15.0:
+		sprite_2d.rotation_degrees = lerp(sprite_2d.rotation_degrees,-tilt,delta * 50)
 	else:
-		sprite_2d.rotation_degrees = lerp(sprite_2d.rotation_degrees,0.0,delta * 20)
-	sprite_2d.global_position = lerp(sprite_2d.global_position,mouse,delta*20)
-	if false:
-		Global.mouse_pos = sprite_2d.global_position
-	pass
+		sprite_2d.rotation_degrees = lerp(sprite_2d.rotation_degrees,0.0,delta * 50)
+	sprite_2d.global_position = lerp(sprite_2d.global_position,mouse,delta*50)
+
+	#
 	pass

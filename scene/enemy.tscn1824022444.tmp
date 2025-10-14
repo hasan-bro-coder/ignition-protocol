@@ -1,0 +1,132 @@
+[gd_scene load_steps=18 format=3 uid="uid://dn8316yg50xvj"]
+
+[ext_resource type="Script" uid="uid://dcpjcau0eeien" path="res://scripts/enemy.gd" id="1_h08p8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vufel"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vufel"]
+material = SubResource("StandardMaterial3D_vufel")
+radius = 0.25
+height = 1.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h08p8"]
+height = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h08p8"]
+size = Vector3(8, 8, 8)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h08p8"]
+direction = Vector3(0, 1, 0)
+spread = 20.0
+initial_velocity_min = 1.0
+initial_velocity_max = 3.5
+gravity = Vector3(0, -2, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f87vc"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_8u16h"]
+material = SubResource("StandardMaterial3D_f87vc")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="Curve" id="Curve_h08p8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8415178, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_f87vc"]
+curve = SubResource("Curve_h08p8")
+
+[sub_resource type="Gradient" id="Gradient_h08p8"]
+offsets = PackedFloat32Array(0, 0.6666667)
+colors = PackedColorArray(0.30692267, 0.3069227, 0.3069227, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_m54pe"]
+gradient = SubResource("Gradient_h08p8")
+
+[sub_resource type="Curve" id="Curve_f87vc"]
+_limits = [0.0, 3.1185265, 0.0, 1.0]
+_data = [Vector2(0, 1.4856958), 0.0, 0.0, 0, 0, Vector2(1, 3.1185265), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_qke4h"]
+curve = SubResource("Curve_f87vc")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8u16h"]
+initial_velocity_min = -1.0
+initial_velocity_max = 1.0
+gravity = Vector3(0, 9.8, 0)
+scale_min = 0.0
+scale_curve = SubResource("CurveTexture_qke4h")
+color_ramp = SubResource("GradientTexture1D_m54pe")
+alpha_curve = SubResource("CurveTexture_f87vc")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v1o6u"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_b7koy"]
+material = SubResource("StandardMaterial3D_v1o6u")
+radius = 0.1
+height = 0.2
+
+[node name="Enemy" type="CharacterBody3D" groups=["enemy"]]
+collision_layer = 2
+script = ExtResource("1_h08p8")
+speed = null
+attack_range = 0.5
+soft_collision_strength = null
+soft_collision_falloff = null
+health = null
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_vufel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_h08p8")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+debug_enabled = true
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="."]
+size = Vector3(0.5, 2, 0.5)
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_h08p8")
+
+[node name="Area3D2" type="Area3D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2"]
+shape = SubResource("CapsuleShape3D_h08p8")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+visible = false
+emitting = false
+amount = 40
+lifetime = 4.0
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_h08p8")
+draw_pass_1 = SubResource("SphereMesh_8u16h")
+
+[node name="smoke" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30091795, 0, 0)
+emitting = false
+amount = 100
+one_shot = true
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_8u16h")
+draw_pass_1 = SubResource("SphereMesh_b7koy")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
+[connection signal="body_entered" from="Area3D2" to="." method="_on_area_3d_2_body_entered"]
