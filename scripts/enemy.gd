@@ -6,8 +6,10 @@ extends CharacterBody3D
 @export var soft_collision_strength := 5.0
 @export var soft_collision_falloff := 0.1
 @export var health: float = 100.0
-@export var burn_dps_default: float = 7.0
+@export var burn_dps_default: float = 15
 @export var burn_duration_default: float = 4.0
+const ENEMYBURN = preload("uid://cnk2mo8timirp")
+const HEALTH_DROP = preload("uid://fndarwprqi1h")
 
 #@onready var detection_area: Area3D = $Area3D
 #@onready var soft_collision_area: Area3D = $Area3D2
@@ -16,6 +18,7 @@ extends CharacterBody3D
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var particles: GPUParticles3D = $GPUParticles3D
 @onready var smoke: GPUParticles3D = $smoke
+
 var attack_cooldown := 1.0
 
 const BLOOD_DECAL = preload("uid://dv145t585dnsc")
@@ -27,9 +30,16 @@ var burn_timer := 0.0
 var burn_dps := 0.0
 var died := false
 var can_attack := true
+var flame_stop_delay := 5.0
+var flame_stop_timer := 0.0
+var burn_start_threshold := 1.0
+var burn_contact_time := 0.0
+var is_on_fire := false
+
 
 func _ready() -> void:
-	player = Global.player
+	
+	player = $"../../../Player"
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
 	$mesh/Armature/Skeleton3D/Icosphere.show()
 
@@ -44,11 +54,28 @@ func _physics_process(delta: float) -> void:
 
 	# burn effect
 	if burn_timer > 0.0:
+		burn_contact_time += delta
+		if burn_contact_time >= burn_start_threshold and not is_on_fire:
+			is_on_fire = true
+			$flame.emitting = true
+
 		health -= burn_dps * delta
 		burn_timer -= delta
+		flame_stop_timer = flame_stop_delay
+
 		if burn_timer <= 0.0:
 			burn_dps = 0.0
+			burn_contact_time = 0.0
+			is_on_fire = false
 		_check_death()
+	else:
+		if flame_stop_timer > 0.0:
+			flame_stop_timer -= delta
+			if flame_stop_timer <= 0.0:
+				$flame.emitting = false
+				burn_contact_time = 0.0
+				is_on_fire = false
+		
 	var d := global_position - player.global_position
 	if abs(sum(d)) < 20:
 		Global.player_spotted = true
@@ -153,6 +180,7 @@ func burn(amount_per_second: float = burn_dps_default, duration: float = burn_du
 	if amount_per_second > burn_dps:
 		burn_dps = amount_per_second
 	burn_timer = max(burn_timer, duration)
+	flame_stop_timer = flame_stop_delay  # keeps the fire going if already burning
 
 
 func _check_death() -> void:
@@ -178,6 +206,10 @@ func maked_decal():
 
 func _die() -> void:
 	died = true
+	if randi_range(1,8) == 1:
+		var h:Node3D = HEALTH_DROP.instantiate()
+		get_tree().current_scene.add_child(h)
+		h.global_position = global_position
 	mesh.hide()
 	particles.emitting = true
 	smoke.emitting = true

@@ -13,8 +13,9 @@ config_version=5
 config/name="Ignition Protocol"
 run/main_scene="uid://v3f0b8top42v"
 config/features=PackedStringArray("4.5", "Forward Plus")
-boot_splash/bg_color=Color(0, 0, 0, 1)
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0.07058824, 0.043137256, 0.03529412, 1)
+boot_splash/image="uid://bfydpcba1jr25"
+config/icon="uid://bfydpcba1jr25"
 
 [autoload]
 
@@ -26,7 +27,12 @@ window/size/viewport_width=640
 window/size/viewport_height=360
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
-mouse_cursor/custom_image="uid://btpjf86nvagnb"
+mouse_cursor/custom_image="uid://b1apetmrmtacx"
+
+[editor]
+
+movie_writer/movie_file="C:/Users/hsn/Videos/mainemenu.avi"
+movie_writer/fps=30
 
 [global_group]
 
@@ -63,5 +69,7 @@ fire={
 
 [rendering]
 
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
 anti_aliasing/screen_space_roughness_limiter/enabled=false
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)

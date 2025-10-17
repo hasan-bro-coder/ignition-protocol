@@ -80,17 +80,17 @@ func _plant_bomb() -> void:
 		var bomb = bomb_scene.instantiate() as Node3D
 		# spawn at this node's position + offset (convert local offset to global)
 		var spawn_pos = global_transform * bomb_spawn_offset
-		bomb.global_position = spawn_pos
 		get_tree().current_scene.add_child(bomb) # add to root scene so it's not removed with this node
+		bomb.global_position = spawn_pos
 		$MeshInstance3D.hide()
 		emit_signal("bomb_planted", bomb)
 	Global.bombs_planted += 1
 	if Global.bomb_area == Global.bombs_planted:
-		$"../../../../CanvasLayer/bomblabel".text = "Escape"
-		$"../../../../CanvasLayer/TextureRect".hide()
+		$"../../CanvasLayer/bomblabel".text = "Escape"
+		$"../../CanvasLayer/TextureRect".hide()
 		Global.escape_door.show()
 	else:
-		$"../../../../CanvasLayer/bomblabel".text = str(Global.bomb_area - Global.bombs_planted)
+		$"../../CanvasLayer/bomblabel".text = str(Global.bomb_area - Global.bombs_planted)
 	# hide label and reset state (if you want to reuse, change logic)
 	
 	if timer_label:

@@ -1,10 +1,12 @@
-[gd_scene load_steps=19 format=4 uid="uid://ci3xnlj38xq77"]
+[gd_scene load_steps=21 format=4 uid="uid://ci3xnlj38xq77"]
 
 [ext_resource type="Script" uid="uid://cg5y5pns27pt6" path="res://scripts/player.gd" id="1_xo3ru"]
 [ext_resource type="Script" uid="uid://dkxrb70sciloq" path="res://scripts/camera.gd" id="3_ct4mp"]
 [ext_resource type="Texture2D" uid="uid://bffgnyfdhld6v" path="res://assets/chatecter/charecter_texture.png" id="3_s4jxa"]
 [ext_resource type="PackedScene" uid="uid://c5uchigyrvuo7" path="res://scene/flamethrower.tscn" id="4_s4jxa"]
 [ext_resource type="AudioStream" uid="uid://3qum86tdx2l8" path="res://assets/music/walk.wav" id="5_s4jxa"]
+[ext_resource type="AudioStream" uid="uid://b2xu5hh41r2pg" path="res://assets/music/damage.wav" id="6_oh5ij"]
+[ext_resource type="AudioStream" uid="uid://bovp5o3cg6rk8" path="res://assets/music/death.wav" id="7_hp4bs"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yyx1r"]
 resource_name = "Material.002"
@@ -158,6 +160,30 @@ bind/39/pose = Transform3D(-99.63527, 3.9507213, -7.5490155, -7.2571883, 7.03057
 bind/40/name = &"mixamorig_RightToe_End"
 bind/40/bone = -1
 bind/40/pose = Transform3D(-99.63527, 3.9506712, -7.54907, -7.2572494, 7.030507, 99.48745, 4.4609623, 99.67434, -6.7180867, -16.139744, -18.729774, -1.2599038)
+
+[sub_resource type="Animation" id="Animation_oh5ij"]
+length = 0.001
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Skeleton3D:mixamorig_RightUpLeg")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -0.04, 0.291, 19.646, -0.171)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Armature/Skeleton3D:mixamorig_RightLeg")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.015, -0.31, -0.014, 0.941)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Armature/Skeleton3D:mixamorig_RightFoot")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.57, 0.07, -0.123, 0.72)
 
 [sub_resource type="Animation" id="Animation_idso7"]
 resource_name = "backward"
@@ -993,6 +1019,31 @@ tracks/58/interp = 1
 tracks/58/loop_wrap = true
 tracks/58/keys = PackedFloat32Array(0, 1, 0.39494348, 0.015108194, 0.023226125, 0.91828763, 0.033333335, 1, 0.39494342, 0.015108192, 0.023226123, 0.9182875, 0.06666667, 1, 0.42129207, 0.002429658, 0.019949008, 0.9067024, 0.1, 1, 0.36800438, -0.005248722, 0.025130935, 0.9294696, 0.13333334, 1, 0.3348331, -0.0029042466, 0.05098123, 0.9408928, 0.16666667, 1, 0.3379962, 0.010636986, 0.0318552, 0.94054806, 0.2, 1, 0.34382927, 0.020039864, 0.022351008, 0.93855226, 0.23333333, 1, 0.35176086, 0.020895015, 0.016086793, 0.9357184, 0.26666668, 1, 0.36054555, 0.018164791, 0.013382176, 0.9324687, 0.3, 1, 0.3740425, 0.019624628, 0.012146228, 0.9271244, 0.33333334, 1, 0.38797045, 0.022818778, 0.010259219, 0.9213322, 0.36666667, 1, 0.3912637, 0.025788559, 0.008554459, 0.9198775, 0.4, 1, 0.37152705, 0.02676948, 0.00636835, 0.9280143, 0.43333334, 1, 0.79621035, 0.06138029, 0.026064388, 0.6013337, 0.46666667, 1, 0.56230205, 0.048857242, -0.008755143, 0.82544094, 0.5, 1, 0.41560015, 0.022008827, 0.018126814, 0.9091004, 0.53333336, 1, 0.39494348, 0.015108213, 0.02322608, 0.91828763)
 
+[sub_resource type="Animation" id="Animation_s4jxa"]
+resource_name = "idle"
+length = 0.1
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Skeleton3D:mixamorig_RightUpLeg")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.331, 0.023, 1.369, 0.013)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Armature/Skeleton3D:mixamorig_RightLeg")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.13, 0, 0.016, 1)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Armature/Skeleton3D:mixamorig_RightFoot")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.57, 0.07, -0.123, 0.72)
+
 [sub_resource type="Animation" id="Animation_etvt0"]
 resource_name = "left"
 length = 0.53333336
@@ -1827,55 +1878,6 @@ tracks/58/interp = 1
 tracks/58/loop_wrap = true
 tracks/58/keys = PackedFloat32Array(0, 1, 0.44242248, 0.044726398, 0.018971037, 0.8954898, 0.06666667, 1, 0.4424223, 0.044726264, 0.018970655, 0.89548993, 0.1, 1, 0.43485606, 0.044171225, 0.012296411, 0.8993319, 0.13333334, 1, 0.40505692, 0.029216219, -0.0069730654, 0.913798, 0.16666667, 1, 0.38623616, 0.014736487, -0.016107492, 0.92214155, 0.2, 1, 0.38815612, 0.01800977, -0.014785739, 0.921299, 0.23333333, 1, 0.39315876, 0.026307536, -0.011314571, 0.9190245, 0.26666668, 1, 0.40010077, 0.037343465, -0.006413614, 0.91568756, 0.3, 1, 0.4078741, 0.048858065, -0.00087379984, 0.9117296, 0.33333334, 1, 0.4154336, 0.05864668, 0.0043919976, 0.9077203, 0.36666667, 1, 0.42177486, 0.06457398, 0.0083515, 0.9043597, 0.4, 1, 0.4272154, 0.06476564, 0.010004581, 0.9017718, 0.43333334, 1, 0.43294936, 0.06043773, 0.009599276, 0.8993387, 0.46666667, 1, 0.4378116, 0.054762214, 0.008235196, 0.89735967, 0.5, 1, 0.4404602, 0.05113125, 0.006720541, 0.8962897, 0.53333336, 1, 0.44242227, 0.04472599, 0.018971588, 0.89548993)
 
-[sub_resource type="Animation" id="Animation_s4jxa"]
-resource_name = "idle"
-length = 0.1
-tracks/0/type = "rotation_3d"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Armature/Skeleton3D:mixamorig_RightUpLeg")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, 0.331, 0.023, 1.369, 0.013)
-tracks/1/type = "rotation_3d"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Armature/Skeleton3D:mixamorig_RightLeg")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = PackedFloat32Array(0, 1, -0.13, 0, 0.016, 1)
-tracks/2/type = "rotation_3d"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Armature/Skeleton3D:mixamorig_RightFoot")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = PackedFloat32Array(0, 1, 0.57, 0.07, -0.123, 0.72)
-
-[sub_resource type="Animation" id="Animation_oh5ij"]
-length = 0.001
-tracks/0/type = "rotation_3d"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Armature/Skeleton3D:mixamorig_RightUpLeg")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, -0.04, 0.291, 19.646, -0.171)
-tracks/1/type = "rotation_3d"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Armature/Skeleton3D:mixamorig_RightLeg")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = PackedFloat32Array(0, 1, 0.015, -0.31, -0.014, 0.941)
-tracks/2/type = "rotation_3d"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Armature/Skeleton3D:mixamorig_RightFoot")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = PackedFloat32Array(0, 1, 0.57, 0.07, -0.123, 0.72)
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xob73"]
 _data = {
 &"RESET": SubResource("Animation_oh5ij"),
@@ -2232,7 +2234,15 @@ script = ExtResource("3_ct4mp")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_s4jxa")
-volume_db = -18.0
+volume_db = -15.0
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_oh5ij")
+volume_db = -10.0
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_hp4bs")
+volume_db = -20.0
 
 [node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00018131733, 0.062632084, 0.05647278)

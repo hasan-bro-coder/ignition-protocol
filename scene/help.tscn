@@ -1,0 +1,121 @@
+[gd_scene load_steps=8 format=3 uid="uid://b5re8oe5q3nfg"]
+
+[ext_resource type="Script" uid="uid://cxd7vu0ni184b" path="res://scripts/help.gd" id="1_katbd"]
+[ext_resource type="Texture2D" uid="uid://ng200whwhrq0" path="res://assets/help/1.png" id="2_h5vsh"]
+[ext_resource type="FontFile" uid="uid://8mym5gmjw7bp" path="res://assets/font/BBHSansBogle-Regular.ttf" id="2_ok1bk"]
+[ext_resource type="Texture2D" uid="uid://cehp7wrwvx6ov" path="res://assets/texture/attack.png" id="3_h5vsh"]
+[ext_resource type="Texture2D" uid="uid://bo0op5sac8i5x" path="res://assets/help/2-1.png" id="4_axt67"]
+[ext_resource type="Texture2D" uid="uid://ndijr2yd4jvh" path="res://assets/help/2-2.png" id="5_v24qy"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_katbd"]
+font = ExtResource("2_ok1bk")
+font_size = 20
+font_color = Color(1, 0.45490196, 0.011764706, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 0.7529412)
+
+[node name="Help" type="Node3D" node_paths=PackedStringArray("section_images")]
+script = ExtResource("1_katbd")
+section_images = []
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -254.625
+offset_right = 254.625
+offset_bottom = 364.0
+grow_horizontal = 2
+texture = ExtResource("2_h5vsh")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TextureRect2" type="TextureRect" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -178.90625
+offset_right = 178.90625
+offset_bottom = 280.0
+grow_horizontal = 2
+texture = ExtResource("3_h5vsh")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TextureRect3" type="TextureRect" parent="Control"]
+visible = false
+layout_mode = 1
+offset_left = 53.0
+offset_top = 1.0
+offset_right = 293.0
+offset_bottom = 281.0
+texture = ExtResource("4_axt67")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TextureRect4" type="TextureRect" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -286.0
+offset_top = 1.0
+offset_right = -45.0
+offset_bottom = 281.0
+grow_horizontal = 0
+texture = ExtResource("5_v24qy")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_top = -62.0
+offset_right = 8.0
+offset_bottom = -38.0
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_katbd")
+
+[node name="Button" type="Button" parent="Control"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -49.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "NEXT"
+
+[node name="Button2" type="Button" parent="Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 50.0
+grow_vertical = 0
+text = "BACK"

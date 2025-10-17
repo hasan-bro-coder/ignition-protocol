@@ -8,10 +8,14 @@ const JUMP_VELOCITY = 4.5
 @onready var mesh: Node3D = $mesh
 @onready var walksound: AudioStreamPlayer = $AudioStreamPlayer
 @onready var health_bar: ProgressBar = $CanvasLayer/Control/ProgressBar
+const DEATH_SCREEN = preload("uid://itxpmclti8sy")
 
 @export var ground_y: float = 0.0
 @export var rotate_speed: float = 12.0
-var health = 100
+var health = 100:
+	set(val):
+		health = val
+		health_bar.value = health
 enum Looking {
 	FORWARD,
 	BACKWARD,
@@ -55,7 +59,6 @@ func play_leg_animation(look_dir: int, move_dir: int) -> void:
 	
 	# Calculate relative direction (where we're moving relative to where we're looking)
 	var relative_dir = (move_dir - look_dir + 8) % 8
-	print(move_dir,look_dir)
 		
 	
 	# Map to 4 animations based on relative direction
@@ -128,8 +131,16 @@ func _physics_process(delta: float) -> void:
 	play_leg_animation(look_dir, move_dir)
 
 func damage():
+	$AudioStreamPlayer2.play()
+	if health <= 0:
+		return
 	health -= 5
-	health_bar.value = health
+	if health <= 0:
+		hide()
+		$AudioStreamPlayer3.play()
+		await $AudioStreamPlayer3.finished
+		get_tree().change_scene_to_packed(DEATH_SCREEN)
+	
 
 func _handle_aim_towards_mouse(delta: float) -> void:
 	# Raycast from camera through mouse to find a point to look at.

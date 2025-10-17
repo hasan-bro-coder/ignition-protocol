@@ -7,7 +7,7 @@ extends Node3D
 @export var spawn_radius: float = 3.0           # random offset around nest
 @export var activation_distance: float = 10.0   # start spawning when player is near
 
-@onready var player: Node3D = $"../Player"
+@onready var player: Node3D = $"../../Player"
 
 var remaining_per_nest: Dictionary = {}         # { Vector2 -> int }
 var active_nests: Dictionary = {}               # { Vector2 -> bool }
@@ -32,8 +32,11 @@ func _process(_delta: float) -> void:
 
 # spawns up to max_alive_per_nest enemies at once
 func _spawn_wave(nest: Vector2) -> void:
+	#
 	while alive_per_nest[nest] < max_alive_per_nest and remaining_per_nest[nest] > 0:
+		await get_tree().create_timer(0.8).timeout
 		_spawn_enemy(nest)
+		
 
 # handle actual enemy creation and tracking
 func _spawn_enemy(nest: Vector2) -> void:

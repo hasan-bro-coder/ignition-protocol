@@ -21,8 +21,9 @@ var _firing: bool = false
 var _tick_acc: float = 0.0
 
 func _ready():
+	pass
 	# Ensure off at start
-	_start_visuals()
+	#_start_visuals()
 	#_stop_visuals()
 	
 		
@@ -98,7 +99,7 @@ func _physics_process(delta: float) -> void:
 			if body.is_in_group("enemy"):
 				
 				body.burn()
-				body.damage(10)
+				body.damage(2.5)
 	else:
 		stop_firing()
 		if flame_audio.playing:

@@ -1,0 +1,107 @@
+[gd_scene load_steps=6 format=3 uid="uid://itxpmclti8sy"]
+
+[ext_resource type="Texture2D" uid="uid://b0cqequody8y4" path="res://assets/texture/menu.png" id="1_dp5hg"]
+[ext_resource type="Texture2D" uid="uid://bf1myv7xya53y" path="res://assets/texture/gun.png" id="2_v0yen"]
+[ext_resource type="FontFile" uid="uid://pueaui1trnoi" path="res://assets/font/FiresPersonalUseBold-gx5V4.ttf" id="3_kculf"]
+[ext_resource type="FontFile" uid="uid://8mym5gmjw7bp" path="res://assets/font/BBHSansBogle-Regular.ttf" id="4_3cwja"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_c5lwl"]
+font = ExtResource("3_kculf")
+font_size = 50
+font_color = Color(1, 0.45490196, 0.011764706, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 0.7529412)
+
+[node name="DeathScreen" type="Node3D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control"]
+modulate = Color(0.18598092, 0.18598092, 0.18598092, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_dp5hg")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/Control"]
+modulate = Color(0.46358675, 0.46358675, 0.4635867, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.596875
+anchor_top = 0.26388884
+anchor_right = 0.7569211
+anchor_bottom = 0.7209642
+offset_right = 68.570496
+offset_bottom = -73.29715
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.5238167
+texture = ExtResource("2_v0yen")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/Control"]
+modulate = Color(0.46358675, 0.46358675, 0.4635867, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1754448
+anchor_top = 0.48611116
+anchor_right = 0.1754448
+anchor_bottom = 0.5040978
+offset_left = 193.71533
+offset_right = 364.71533
+offset_bottom = 84.77478
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -3.6651914
+texture = ExtResource("2_v0yen")
+expand_mode = 1
+stretch_mode = 4
+flip_v = true
+
+[node name="Label" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -176.0
+offset_top = -33.0
+offset_right = 326.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Mission Failed"
+label_settings = SubResource("LabelSettings_c5lwl")
+
+[node name="Button" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = 54.0
+offset_right = 23.0
+offset_bottom = 85.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_3cwja")
+text = "Retry"
+flat = true
