@@ -23,7 +23,7 @@ var _tick_acc: float = 0.0
 func _ready():
 	# Ensure off at start
 	_start_visuals()
-	_stop_visuals()
+	#_stop_visuals()
 	
 		
 func start_firing():

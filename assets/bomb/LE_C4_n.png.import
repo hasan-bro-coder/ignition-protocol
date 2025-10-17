@@ -2,31 +2,32 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dopked3jp6rd1"
-path="res://.godot/imported/LE_C4_r.png-828694b3d1451eea0e2e51b8319b454b.ctex"
+uid="uid://8vcglfwgjg5y"
+path.s3tc="res://.godot/imported/LE_C4_n.png-de0bb3f3314f07eb3ed2491a99b7edf8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/bomb/LE_C4/LE_C4_r.png"
-dest_files=["res://.godot/imported/LE_C4_r.png-828694b3d1451eea0e2e51b8319b454b.ctex"]
+source_file="res://assets/bomb/LE_C4_n.png"
+dest_files=["res://.godot/imported/LE_C4_n.png-de0bb3f3314f07eb3ed2491a99b7edf8.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=0
-roughness/src_normal=""
+roughness/mode=1
+roughness/src_normal="res://assets/bomb/LE_C4/LE_C4_n.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2
@@ -37,4 +38,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

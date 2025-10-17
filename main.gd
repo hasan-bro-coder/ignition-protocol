@@ -4,6 +4,9 @@ extends Node3D
 var tilt = 25.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$cache/flame.emitting = true
+	$cache/GPUParticles3D.emitting = true
+	$cache/smoke.emitting = true
 	#$NavigationRegion3D.bake_navigation_mesh()
 	pass # Replace with function body.
 

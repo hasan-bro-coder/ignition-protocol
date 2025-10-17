@@ -9,12 +9,14 @@ extends CharacterBody3D
 @export var burn_dps_default: float = 7.0
 @export var burn_duration_default: float = 4.0
 
-@onready var detection_area: Area3D = $Area3D
-@onready var soft_collision_area: Area3D = $Area3D2
-@onready var mesh = $enemy
+#@onready var detection_area: Area3D = $Area3D
+#@onready var soft_collision_area: Area3D = $Area3D2
+@onready var mesh = $mesh/Armature
+@onready var anim: AnimationPlayer = $mesh/AnimationPlayer
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var particles: GPUParticles3D = $GPUParticles3D
 @onready var smoke: GPUParticles3D = $smoke
+var attack_cooldown := 1.0
 
 const BLOOD_DECAL = preload("uid://dv145t585dnsc")
 
@@ -24,12 +26,16 @@ var player: Node3D
 var burn_timer := 0.0
 var burn_dps := 0.0
 var died := false
+var can_attack := true
 
 func _ready() -> void:
 	player = Global.player
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
+	$mesh/Armature/Skeleton3D/Icosphere.show()
 
-
+func sum(v: Vector3) -> float:
+	return v.x + v.y + v.z
+	
 func _physics_process(delta: float) -> void:
 	
 	
@@ -43,7 +49,12 @@ func _physics_process(delta: float) -> void:
 		if burn_timer <= 0.0:
 			burn_dps = 0.0
 		_check_death()
-
+	var d := global_position - player.global_position
+	if abs(sum(d)) < 20:
+		Global.player_spotted = true
+	else:
+		Global.player_spotted = false
+		
 	match state:
 		State.IDLE:
 			_process_idle(delta)
@@ -52,7 +63,7 @@ func _physics_process(delta: float) -> void:
 		State.ATTACK:
 			_process_attack(delta)
 
-	_apply_soft_collision(delta)
+	#_apply_soft_collision(delta)
 	if not is_on_floor():
 		velocity.y -= 1000 * delta
 	move_and_slide()
@@ -67,12 +78,12 @@ func _process_idle(delta: float) -> void:
 
 
 func _process_chase(delta: float) -> void:
-	if not player:
+	if not Global.player_spotted:
 		state = State.IDLE
 		return
 
-	mesh.look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z), Vector3.UP)
-	mesh.rotation_degrees.y += 90
+	
+	anim.play("move")
 	var distance := global_position.distance_to(player.global_position)
 	if distance < attack_range:
 		state = State.ATTACK
@@ -82,11 +93,18 @@ func _process_chase(delta: float) -> void:
 
 	if use_navigation:
 		# only update path occasionally for performance
+		var pos := nav_agent.get_next_path_position()
 		if nav_agent.is_navigation_finished() or nav_agent.distance_to_target() > 1.0:
 			nav_agent.set_target_position(player.global_position)
 		if not nav_agent.is_navigation_finished():
-			direction = (nav_agent.get_next_path_position() - global_position).normalized()
+			direction = (pos - global_position).normalized()
+		mesh.look_at(Vector3(pos.x, global_position.y, pos.z), Vector3.UP)
+		mesh.rotation_degrees.z += 90
+		mesh.rotation_degrees.y += 90
 	else:
+		mesh.look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z), Vector3.UP)
+		mesh.rotation_degrees.z += 90
+		mesh.rotation_degrees.y += 90
 		# simple chase if line of sight is clear
 		#var space_state = get_world_3d().direct_space_state
 		#var result = space_state.intersect_ray(
@@ -101,7 +119,7 @@ func _process_chase(delta: float) -> void:
 	velocity = direction * speed
 
 
-func _process_attack(delta: float) -> void:
+func _process_attack(_delta: float) -> void:
 	if not player:
 		state = State.IDLE
 		return
@@ -111,12 +129,16 @@ func _process_attack(delta: float) -> void:
 		state = State.CHASE
 		return
 
-	look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z), Vector3.UP)
-	
 	velocity = Vector3.ZERO
-	player.damage()
-	#print("Attacking player!")
+	mesh.look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z), Vector3.UP)
+	mesh.rotation_degrees.z += 90
+	anim.play("attack")
 
+	if can_attack:
+		can_attack = false
+		player.damage()
+		await get_tree().create_timer(attack_cooldown).timeout
+		can_attack = true
 
 # --- Damage and burning ---
 
@@ -143,10 +165,13 @@ func _check_death() -> void:
 func maked_decal():
 	var b: Node3D = BLOOD_DECAL.instantiate()
 	get_parent().add_child(b)
-	var m:MeshInstance3D = $MeshInstance3D2.duplicate()
+	var m:MeshInstance3D = $mesh/Icosphere_001.duplicate()
 	get_parent().add_child(m)
 	m.global_position = global_position
 	m.show()
+	m.look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z), Vector3.UP)
+	#m.rotation_degrees.z += 90
+	m.rotation_degrees.y += 90
 	b.top_level = true
 	b.global_position = global_position + Vector3(randf_range(-0.5, 0.5), -0.5, randf_range(-0.5, 0.5))
 
@@ -156,7 +181,8 @@ func _die() -> void:
 	mesh.hide()
 	particles.emitting = true
 	smoke.emitting = true
-
+	$CollisionShape3D.queue_free()
+	$AudioStreamPlayer3D.play()
 	for i in range(5):
 		maked_decal()
 
@@ -172,26 +198,26 @@ func _on_velocity_computed(safe_velocity: Vector3) -> void:
 		velocity = safe_velocity
 
 
-func _apply_soft_collision(delta: float) -> void:
-	if !use_navigation:
-		return
-	var push := Vector3.ZERO
-	var count := 0
-	for body in soft_collision_area.get_overlapping_bodies():
-		if body == self or not body.is_in_group("enemy"):
-			continue
-		var dir := global_position - body.global_position
-		var dist := dir.length()
-		if dist == 0.0:
-			continue
-		dir /= dist
-		var strength:float = (1.0 - clamp(dist / 2.0, 0.0, 1.0))
-		strength = pow(strength, soft_collision_falloff)
-		push += dir * strength
-		count += 1
-
-	if count > 0:
-		velocity += (push / count) * soft_collision_strength
+#func _apply_soft_collision(delta: float) -> void:
+	#if !use_navigation:
+		#return
+	#var push := Vector3.ZERO
+	#var count := 0
+	#for body in soft_collision_area.get_overlapping_bodies():
+		#if body == self or not body.is_in_group("enemy"):
+			#continue
+		#var dir := global_position - body.global_position
+		#var dist := dir.length()
+		#if dist == 0.0:
+			#continue
+		#dir /= dist
+		#var strength:float = (1.0 - clamp(dist / 2.0, 0.0, 1.0))
+		#strength = pow(strength, soft_collision_falloff)
+		#push += dir * strength
+		#count += 1
+#
+	#if count > 0:
+		#velocity += (push / count) * soft_collision_strength
 
 
 # --- Detection area ---

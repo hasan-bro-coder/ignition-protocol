@@ -1,8 +1,7 @@
-[gd_scene load_steps=29 format=4 uid="uid://b0yey5vt1sdn8"]
+[gd_scene load_steps=28 format=4 uid="uid://b0yey5vt1sdn8"]
 
 [ext_resource type="Texture2D" uid="uid://chaxhecckn6d1" path="res://assets/map/textures/base.png" id="1_6jsyq"]
 [ext_resource type="Texture2D" uid="uid://dcqpqf7qd1fhi" path="res://assets/map/textures/base.001.png" id="1_l2w3w"]
-[ext_resource type="Texture2D" uid="uid://cdas30vf2v56h" path="res://assets/map/textures/floor.png" id="2_l2w3w"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r1w0y"]
 albedo_color = Color(0, 0, 0, 1)
@@ -318,8 +317,8 @@ data = PackedVector3Array(-0.25, -0.25, 0.25, -0.25, 0.25, -0.25, -0.25, 0.25, 0
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2lxt0"]
 resource_name = "floor"
 cull_mode = 2
-albedo_texture = ExtResource("2_l2w3w")
-roughness = 0.5
+albedo_color = Color(0.5999982, 0.60392195, 0.5411766, 1)
+roughness = 0.6
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_romrj"]
 _surfaces = [{
@@ -335,7 +334,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_l2w3w"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_6jsyq"]
 resource_name = "gridmap_Cube_003"
 _surfaces = [{
 "aabb": AABB(-0.25, -0.25, -0.25, 0.5, 0.5, 0.5),
@@ -353,7 +352,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_romrj")
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_3dvl2"]
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_l2w3w"]
 data = PackedVector3Array(-0.25, -0.25, 0.25, -0.25, 0.25, -0.25, -0.25, 0.25, 0.25, -0.25, -0.25, 0.25, -0.25, -0.25, -0.25, -0.25, 0.25, -0.25, -0.25, -0.25, -0.25, 0.25, 0.25, -0.25, -0.25, 0.25, -0.25, -0.25, -0.25, -0.25, 0.25, -0.25, -0.25, 0.25, 0.25, -0.25, 0.25, -0.25, -0.25, 0.25, 0.25, 0.25, 0.25, 0.25, -0.25, 0.25, -0.25, -0.25, 0.25, -0.25, 0.25, 0.25, 0.25, 0.25, 0.25, -0.25, 0.25, -0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, -0.25, 0.25, -0.25, -0.25, 0.25, -0.25, 0.25, 0.25, -0.25, -0.25, -0.25, 0.25, -0.25, 0.25, 0.25, -0.25, -0.25, -0.25, -0.25, -0.25, -0.25, -0.25, 0.25, 0.25, -0.25, 0.25, 0.25, 0.25, -0.25, -0.25, 0.25, 0.25, -0.25, 0.25, -0.25, 0.25, 0.25, -0.25, 0.25, 0.25, 0.25, -0.25, 0.25, 0.25)
 
 [node name="Gridmap" type="Node3D"]
@@ -396,10 +395,10 @@ skeleton = NodePath("")
 shape = SubResource("ConcavePolygonShape3D_mwrn4")
 
 [node name="floor" type="MeshInstance3D" parent="."]
-mesh = SubResource("ArrayMesh_l2w3w")
+mesh = SubResource("ArrayMesh_6jsyq")
 skeleton = NodePath("")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="floor"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="floor/StaticBody3D"]
-shape = SubResource("ConcavePolygonShape3D_3dvl2")
+shape = SubResource("ConcavePolygonShape3D_l2w3w")

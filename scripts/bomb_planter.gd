@@ -76,6 +76,7 @@ func _plant_bomb() -> void:
 	_planted = true
 
 	if bomb_scene:
+		$AudioStreamPlayer2.play()
 		var bomb = bomb_scene.instantiate() as Node3D
 		# spawn at this node's position + offset (convert local offset to global)
 		var spawn_pos = global_transform * bomb_spawn_offset
@@ -83,7 +84,15 @@ func _plant_bomb() -> void:
 		get_tree().current_scene.add_child(bomb) # add to root scene so it's not removed with this node
 		$MeshInstance3D.hide()
 		emit_signal("bomb_planted", bomb)
+	Global.bombs_planted += 1
+	if Global.bomb_area == Global.bombs_planted:
+		$"../../../../CanvasLayer/bomblabel".text = "Escape"
+		$"../../../../CanvasLayer/TextureRect".hide()
+		Global.escape_door.show()
+	else:
+		$"../../../../CanvasLayer/bomblabel".text = str(Global.bomb_area - Global.bombs_planted)
 	# hide label and reset state (if you want to reuse, change logic)
+	
 	if timer_label:
 		timer_label.visible = false
 

@@ -46,7 +46,8 @@ func get_move_direction(input_dir: Vector2) -> int:
 func play_leg_animation(look_dir: int, move_dir: int) -> void:
 	# If not moving, stop animation
 	if move_dir == -1:
-		anim.stop()
+		#anim.stop()
+		#anim.play("idle")
 		walksound.stop()
 		return
 	if !walksound.playing:
@@ -127,7 +128,7 @@ func _physics_process(delta: float) -> void:
 	play_leg_animation(look_dir, move_dir)
 
 func damage():
-	health -= 10
+	health -= 5
 	health_bar.value = health
 
 func _handle_aim_towards_mouse(delta: float) -> void:
@@ -204,6 +205,7 @@ func _handle_aim_towards_mouse(delta: float) -> void:
 #@onready var flamethrower_node: Node3D = $gun
 #
 #func _ready():
+	#anim.play("idle")
 	#if not cam:
 		#push_warning("No camera found. Set `camera_path` or ensure viewport has a Camera3D.")
 	## Optional: make flamethrower_node default to a child named "Flamethrower"

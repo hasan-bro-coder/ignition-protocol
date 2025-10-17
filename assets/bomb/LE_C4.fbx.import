@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ba3oeivanj7df"
-path="res://.godot/imported/LE_C4.fbx-cbcc98acf11a70522c43f55f46c1da34.scn"
+path="res://.godot/imported/LE_C4.fbx-fb77700a89a976320420c22ef054c251.scn"
 
 [deps]
 
-source_file="res://assets/bomb/LE_C4/LE_C4.fbx"
-dest_files=["res://.godot/imported/LE_C4.fbx-cbcc98acf11a70522c43f55f46c1da34.scn"]
+source_file="res://assets/bomb/LE_C4.fbx"
+dest_files=["res://.godot/imported/LE_C4.fbx-fb77700a89a976320420c22ef054c251.scn"]
 
 [params]
 
