@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://dy3jxuyeee2lb"]
+[gd_scene load_steps=11 format=3 uid="uid://dy3jxuyeee2lb"]
 
 [ext_resource type="Script" uid="uid://bqk6ppwypmup4" path="res://scripts/bomb_planter.gd" id="1_lwe4w"]
 [ext_resource type="Shader" uid="uid://cygeclt7lpj0o" path="res://scripts/shader/bombPlanter.gdshader" id="1_ml8fn"]
@@ -33,78 +33,6 @@ size = Vector3(0.8, 1, 0.6)
 font = ExtResource("4_lolee")
 font_size = 30
 
-[sub_resource type="Gradient" id="Gradient_0ajca"]
-colors = PackedColorArray(0.7238105, 0.56047326, 3.85046e-07, 1, 0.99999994, 0.3102455, 0.0989889, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_4s0il"]
-gradient = SubResource("Gradient_0ajca")
-
-[sub_resource type="Curve" id="Curve_4s0il"]
-_limits = [0.0, 2.0, 0.0, 1.0]
-_data = [Vector2(0, 2), 0.0, 0.0, 0, 0, Vector2(1, 0.9416342), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_0ajca"]
-curve = SubResource("Curve_4s0il")
-
-[sub_resource type="Curve" id="Curve_0ajca"]
-_data = [Vector2(0, 0.035019398), 0.0, 0.0, 0, 0, Vector2(0.25304878, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_4s0il"]
-curve = SubResource("Curve_0ajca")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0ajca"]
-emission_shape = 1
-emission_sphere_radius = 1.0
-direction = Vector3(0, -1, 0)
-spread = 90.0
-initial_velocity_min = 2.0
-initial_velocity_max = 4.0
-gravity = Vector3(0, 5, 0)
-scale_min = 0.5
-scale_max = 1.5
-scale_curve = SubResource("CurveTexture_4s0il")
-color = Color(1, 0.73333335, 0, 1)
-color_ramp = SubResource("GradientTexture1D_4s0il")
-emission_curve = SubResource("CurveTexture_0ajca")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ajca"]
-transparency = 1
-vertex_color_use_as_albedo = true
-
-[sub_resource type="SphereMesh" id="SphereMesh_4s0il"]
-material = SubResource("StandardMaterial3D_0ajca")
-radial_segments = 8
-rings = 4
-
-[sub_resource type="Curve" id="Curve_comv1"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.64329267, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_comv1"]
-curve = SubResource("Curve_comv1")
-
-[sub_resource type="Curve" id="Curve_75aw2"]
-_data = [Vector2(0, 0.035019398), 0.0, 0.0, 0, 0, Vector2(0.25304878, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_xn0w2"]
-curve = SubResource("Curve_75aw2")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2gh8r"]
-emission_shape = 1
-emission_sphere_radius = 1.0
-direction = Vector3(0, -1, 0)
-initial_velocity_min = 1.0
-initial_velocity_max = 2.0
-gravity = Vector3(0, 5, 0)
-scale_min = 0.5
-scale_max = 1.5
-scale_curve = SubResource("CurveTexture_xn0w2")
-color = Color(0.30692267, 0.3069227, 0.3069227, 1)
-alpha_curve = SubResource("CurveTexture_comv1")
-
 [node name="BombPlanter" type="Node3D"]
 script = ExtResource("1_lwe4w")
 bomb_scene = ExtResource("2_lolee")
@@ -138,23 +66,6 @@ pitch_scale = 0.8
 stream = ExtResource("6_0ajca")
 
 [node name="debri" type="GPUParticles3D" parent="."]
-
-[node name="fire" type="GPUParticles3D" parent="."]
-emitting = false
-amount = 12
-one_shot = true
-explosiveness = 1.0
-fixed_fps = 60
-process_material = SubResource("ParticleProcessMaterial_0ajca")
-draw_pass_1 = SubResource("SphereMesh_4s0il")
-
-[node name="smoke" type="GPUParticles3D" parent="."]
-amount = 12
-lifetime = 2.0
-explosiveness = 1.0
-fixed_fps = 60
-process_material = SubResource("ParticleProcessMaterial_2gh8r")
-draw_pass_1 = SubResource("SphereMesh_4s0il")
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

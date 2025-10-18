@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://djftlwq6w442j"]
+[gd_scene load_steps=10 format=3 uid="uid://djftlwq6w442j"]
 
 [ext_resource type="FontFile" uid="uid://8mym5gmjw7bp" path="res://assets/font/BBHSansBogle-Regular.ttf" id="1_8hxod"]
 [ext_resource type="AudioStream" uid="uid://clthugel6q6vh" path="res://assets/music/Alien Shooter Soundtrack - Menu Theme.mp3" id="1_e5g8k"]
 [ext_resource type="Script" uid="uid://5y5hick32qyp" path="res://scripts/menu.gd" id="1_xs5te"]
 [ext_resource type="Texture2D" uid="uid://b0cqequody8y4" path="res://assets/texture/menu.png" id="2_bo06a"]
 [ext_resource type="Texture2D" uid="uid://bf1myv7xya53y" path="res://assets/texture/gun.png" id="3_xs5te"]
+[ext_resource type="Texture2D" uid="uid://dpisan3d6yilb" path="res://assets/texture/charecter.png" id="4_1qlln"]
 [ext_resource type="FontFile" uid="uid://pueaui1trnoi" path="res://assets/font/FiresPersonalUseBold-gx5V4.ttf" id="4_xs5te"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bo06a"]
@@ -44,19 +45,21 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_bo06a")
 expand_mode = 1
 
 [node name="TextureRect2" type="TextureRect" parent="CanvasLayer/Control"]
+visible = false
 modulate = Color(0.46358675, 0.46358675, 0.4635867, 1)
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.596875
-anchor_top = 0.26388884
-anchor_right = 0.7569211
-anchor_bottom = 0.7209642
+anchor_left = 0.79375
+anchor_top = 0.46388888
+anchor_right = 0.9537961
+anchor_bottom = 0.9209643
 offset_right = 68.570496
 offset_bottom = -73.29715
 grow_horizontal = 2
@@ -68,13 +71,14 @@ stretch_mode = 4
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect3" type="TextureRect" parent="CanvasLayer/Control"]
+visible = false
 modulate = Color(0.46358675, 0.46358675, 0.4635867, 1)
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.1754448
-anchor_top = 0.48611116
-anchor_right = 0.1754448
-anchor_bottom = 0.5040978
+anchor_left = 0.3332573
+anchor_top = 0.5833334
+anchor_right = 0.3332573
+anchor_bottom = 0.60132
 offset_left = 193.71533
 offset_right = 364.71533
 offset_bottom = 84.77478
@@ -87,6 +91,18 @@ stretch_mode = 4
 flip_v = true
 metadata/_edit_use_anchors_ = true
 
+[node name="TextureRect4" type="TextureRect" parent="CanvasLayer/Control"]
+modulate = Color(0.52156866, 0.29411766, 0, 1)
+layout_mode = 0
+anchor_left = 0.59375
+anchor_top = 0.0027777778
+anchor_right = 1.30625
+anchor_bottom = 1.0
+texture = ExtResource("4_1qlln")
+expand_mode = 1
+stretch_mode = 4
+metadata/_edit_use_anchors_ = true
+
 [node name="Label" type="Label" parent="CanvasLayer/Control"]
 layout_mode = 1
 anchors_preset = 8
@@ -94,13 +110,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -256.0
-offset_top = -33.0
-offset_right = 246.0
-offset_bottom = 27.0
+offset_left = -304.0
+offset_top = -169.0
+offset_right = 198.0
+offset_bottom = -46.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Ignition Protocol"
+text = "Ignition
+Protocol"
 label_settings = SubResource("LabelSettings_bo06a")
 
 [node name="Button" type="Button" parent="CanvasLayer/Control"]
@@ -110,15 +127,59 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -23.0
-offset_top = 54.0
-offset_right = 23.0
-offset_bottom = 85.0
+offset_left = -307.0
+offset_top = 18.0
+offset_right = -199.0
+offset_bottom = 87.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_8hxod")
+theme_override_font_sizes/font_size = 50
 text = "Start"
 flat = true
+
+[node name="Button2" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -309.0
+offset_top = 83.0
+offset_right = -171.0
+offset_bottom = 152.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_8hxod")
+theme_override_font_sizes/font_size = 50
+text = "Credit"
+flat = true
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -85.0
+offset_right = 160.0
+offset_bottom = 85.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "game made by hasan894(hsn)
+this game is made for gic game jam 4
+github: 
+https://github.com/hasan-bro-coder/
+ignition-protocol"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("1_e5g8k")
@@ -129,3 +190,4 @@ autoplay = true
 environment = SubResource("Environment_15se8")
 
 [connection signal="pressed" from="CanvasLayer/Control/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Button2" to="." method="_on_button_2_pressed"]

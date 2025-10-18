@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://itxpmclti8sy"]
+[gd_scene load_steps=7 format=3 uid="uid://itxpmclti8sy"]
 
 [ext_resource type="Texture2D" uid="uid://b0cqequody8y4" path="res://assets/texture/menu.png" id="1_dp5hg"]
+[ext_resource type="Script" uid="uid://dsjg86amamvga" path="res://scripts/death_screen.gd" id="1_v0yen"]
 [ext_resource type="Texture2D" uid="uid://bf1myv7xya53y" path="res://assets/texture/gun.png" id="2_v0yen"]
 [ext_resource type="FontFile" uid="uid://pueaui1trnoi" path="res://assets/font/FiresPersonalUseBold-gx5V4.ttf" id="3_kculf"]
 [ext_resource type="FontFile" uid="uid://8mym5gmjw7bp" path="res://assets/font/BBHSansBogle-Regular.ttf" id="4_3cwja"]
@@ -15,6 +16,7 @@ shadow_size = 5
 shadow_color = Color(0, 0, 0, 0.7529412)
 
 [node name="DeathScreen" type="Node3D"]
+script = ExtResource("1_v0yen")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -105,3 +107,5 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("4_3cwja")
 text = "Retry"
 flat = true
+
+[connection signal="pressed" from="CanvasLayer/Control/Button" to="." method="_on_button_pressed"]

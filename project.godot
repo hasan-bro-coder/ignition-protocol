@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Ignition Protocol"
-run/main_scene="uid://v3f0b8top42v"
+run/main_scene="uid://djftlwq6w442j"
 config/features=PackedStringArray("4.5", "Forward Plus")
 boot_splash/bg_color=Color(0.07058824, 0.043137256, 0.03529412, 1)
 boot_splash/image="uid://bfydpcba1jr25"

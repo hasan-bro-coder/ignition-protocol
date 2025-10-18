@@ -1,16 +1,49 @@
 extends Node3D
 
 @onready var sprite_2d: Sprite2D = $CanvasLayer/Mouse
+@onready var color_rect: ColorRect = $intro/ColorRect
+@onready var label: Label = $intro/Label
+
 var tilt = 25.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.reset()
+	Global.current_scene = "res://main.tscn"
 	$cache/flame.emitting = true
 	$cache/flame2.emitting = true
 	#$cache/GPUParticles3D.emitting = true
 	$cache/smoke.emitting = true
-	#$NavigationRegion3D.bake_navigation_mesh()
-	pass # Replace with function body.
+	$cache/fire.emitting = true
+	$cache/smoke.emitting = true
+	
+	
+	var tween = create_tween()
+	tween.tween_property(label, "modulate:a", 1.0, 0.5)
+	await tween.finished
+	await get_tree().create_timer(2).timeout
+	# Fade out
+	var tween2 = create_tween()
+	tween2.tween_property(label, "modulate:a", 0.0, 0.5)
+	tween2.tween_property(color_rect, "modulate:a", 0.0, 0.5)
+	await tween2.finished
+	$intro.queue_free()
+	
+	pass 
 
+
+func blast():
+	$Player.hide()
+	$Player.global_position.y = 100
+	$Camera3D.current = true
+	$AudioStreamPlayer2.play()
+	await $AudioStreamPlayer2.finished
+	$fire.emitting = true
+	$smoke.emitting = true
+	$AudioStreamPlayer.play()
+	await $AudioStreamPlayer.finished
+	
+	get_tree().change_scene_to_file("res://main2.tscn")
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

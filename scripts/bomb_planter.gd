@@ -58,6 +58,9 @@ func _on_area_3d_body_exited(body: Node3D) -> void:
 		_update_label(false)
 
 
+func _blast():
+	pass
+
 # helper to update the on-screen label
 func _update_label(show: bool = true) -> void:
 	if not timer_label:
@@ -88,7 +91,7 @@ func _plant_bomb() -> void:
 	if Global.bomb_area == Global.bombs_planted:
 		$"../../CanvasLayer/bomblabel".text = "Escape"
 		$"../../CanvasLayer/TextureRect".hide()
-		Global.escape_door.show()
+		$"../../EscapeDoor".show()
 	else:
 		$"../../CanvasLayer/bomblabel".text = str(Global.bomb_area - Global.bombs_planted)
 	# hide label and reset state (if you want to reuse, change logic)

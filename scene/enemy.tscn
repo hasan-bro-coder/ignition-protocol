@@ -400,7 +400,6 @@ shape = SubResource("CapsuleShape3D_f87vc")
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="."]
-visible = false
 emitting = false
 amount = 40
 lifetime = 4.0

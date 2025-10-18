@@ -20,8 +20,7 @@ func _ready() -> void:
 		alive_per_nest[nest] = 0
 
 func _process(_delta: float) -> void:
-	if not player:
-		return
+	await get_tree().physics_frame
 
 	for nest in nests:
 		if remaining_per_nest[nest] > 0:

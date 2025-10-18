@@ -14,8 +14,12 @@ const DEATH_SCREEN = preload("uid://itxpmclti8sy")
 @export var rotate_speed: float = 12.0
 var health = 100:
 	set(val):
-		health = val
+		health = min(100,val)
 		health_bar.value = health
+		if health < 30:
+			$AudioStreamPlayer4.play()
+		else:
+			$AudioStreamPlayer4.stop()
 enum Looking {
 	FORWARD,
 	BACKWARD,
@@ -84,8 +88,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	
 	# Jump
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+
 	
 	# Movement
 	var input_dir := -Input.get_vector("left", "right", "forward", "backward")

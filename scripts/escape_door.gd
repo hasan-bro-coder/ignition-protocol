@@ -12,5 +12,6 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		#is_open = true
 		#_move_door(start_y - move_distance)
 	if Global.bombs_planted == Global.bomb_area and body.name == "Player":
-		get_tree().change_scene_to_packed(MENU)
+		get_tree().current_scene.blast()
+		#get_tree().change_scene_to_packed(MENU)
 		

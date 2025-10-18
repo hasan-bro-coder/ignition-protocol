@@ -8,7 +8,6 @@ extends CharacterBody3D
 @export var health: float = 100.0
 @export var burn_dps_default: float = 15
 @export var burn_duration_default: float = 4.0
-const ENEMYBURN = preload("uid://cnk2mo8timirp")
 const HEALTH_DROP = preload("uid://fndarwprqi1h")
 
 #@onready var detection_area: Area3D = $Area3D
@@ -78,6 +77,8 @@ func _physics_process(delta: float) -> void:
 		
 	var d := global_position - player.global_position
 	if abs(sum(d)) < 20:
+		if not $"../../../theme".playing:
+			$"../../../theme".play()
 		Global.player_spotted = true
 	else:
 		Global.player_spotted = false
@@ -256,6 +257,7 @@ func _on_velocity_computed(safe_velocity: Vector3) -> void:
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body == Global.player:
+		$"../../../theme".play()
 		Global.player_spotted = true
 		state = State.CHASE
 		nav_agent.set_target_position(player.global_position)

@@ -3,7 +3,7 @@ extends Node3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Global.escape_door = $EscapeDoor
+	Global.escape_door = $"../EscapeDoor"
 	pass # Replace with function body.
 
 

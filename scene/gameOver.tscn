@@ -1,0 +1,72 @@
+[gd_scene load_steps=6 format=3 uid="uid://decyk1r8flmk4"]
+
+[ext_resource type="FontFile" uid="uid://pueaui1trnoi" path="res://assets/font/FiresPersonalUseBold-gx5V4.ttf" id="1_xi1xn"]
+[ext_resource type="FontFile" uid="uid://8mym5gmjw7bp" path="res://assets/font/BBHSansBogle-Regular.ttf" id="2_v5ari"]
+[ext_resource type="Script" uid="uid://yx7j0wx8g7fx" path="res://scripts/button.gd" id="3_dmrrx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4w7jr"]
+font = ExtResource("1_xi1xn")
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_6gi4y"]
+font = ExtResource("2_v5ari")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -230.5
+offset_top = 70.0
+offset_right = 230.0
+offset_bottom = 132.0
+grow_horizontal = 2
+text = "Congratulation"
+label_settings = SubResource("LabelSettings_4w7jr")
+
+[node name="Label2" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -159.0
+offset_top = -18.0
+offset_right = 159.0
+offset_bottom = 31.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "you finished the game
+send a screenshot to hsn to let him know"
+label_settings = SubResource("LabelSettings_6gi4y")
+
+[node name="Button" type="Button" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.0
+offset_top = 47.0
+offset_right = 21.0
+offset_bottom = 78.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_v5ari")
+text = "Quit"
+flat = true
+script = ExtResource("3_dmrrx")
+
+[connection signal="pressed" from="Control/Button" to="Control/Button" method="_on_pressed"]

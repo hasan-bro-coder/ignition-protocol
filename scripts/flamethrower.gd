@@ -12,7 +12,6 @@ extends Node3D
 @onready var muzzle: Node3D = $muzzle
 @onready var particles: GPUParticles3D = $flame
 @onready var particles2: GPUParticles3D = $flame
-@onready var smoke_particles: GPUParticles3D = $smoke
 @onready var flame_light: OmniLight3D = null
 @onready var audio: AudioStreamPlayer = $AudioPlayer
 @onready var damagearea: Area3D = $Area3D
@@ -44,8 +43,6 @@ func stop_firing():
 func _start_visuals():
 	particles.emitting = true
 	particles2.emitting = true
-	if smoke_particles:
-		smoke_particles.emitting = true
 	if flame_light:
 		flame_light.visible = true
 	if audio:
@@ -84,8 +81,6 @@ func _on_flame_sound_finished() -> void:
 func _stop_visuals():
 	particles.emitting = false
 	particles2.emitting = false
-	if smoke_particles:
-		smoke_particles.emitting = false
 	if flame_light:
 		flame_light.visible = false
 	if audio:

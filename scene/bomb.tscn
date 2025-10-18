@@ -1,7 +1,6 @@
-[gd_scene load_steps=6 format=4 uid="uid://bwoir383pxv5x"]
+[gd_scene load_steps=5 format=4 uid="uid://bwoir383pxv5x"]
 
 [ext_resource type="Texture2D" uid="uid://do87fm87dtlgh" path="res://assets/bomb/LE_C4_t.png" id="1_coick"]
-[ext_resource type="Texture2D" uid="uid://8vcglfwgjg5y" path="res://assets/bomb/LE_C4_n.png" id="2_bjs2y"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l6msm"]
 resource_name = "C4"
@@ -10,7 +9,6 @@ albedo_texture = ExtResource("1_coick")
 emission_enabled = true
 normal_enabled = true
 normal_scale = 0.0
-normal_texture = ExtResource("2_bjs2y")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_mcdcc"]
 _surfaces = [{

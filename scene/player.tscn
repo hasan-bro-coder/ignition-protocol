@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://ci3xnlj38xq77"]
+[gd_scene load_steps=25 format=4 uid="uid://ci3xnlj38xq77"]
 
 [ext_resource type="Script" uid="uid://cg5y5pns27pt6" path="res://scripts/player.gd" id="1_xo3ru"]
 [ext_resource type="Script" uid="uid://dkxrb70sciloq" path="res://scripts/camera.gd" id="3_ct4mp"]
@@ -7,6 +7,22 @@
 [ext_resource type="AudioStream" uid="uid://3qum86tdx2l8" path="res://assets/music/walk.wav" id="5_s4jxa"]
 [ext_resource type="AudioStream" uid="uid://b2xu5hh41r2pg" path="res://assets/music/damage.wav" id="6_oh5ij"]
 [ext_resource type="AudioStream" uid="uid://bovp5o3cg6rk8" path="res://assets/music/death.wav" id="7_hp4bs"]
+[ext_resource type="AudioStream" uid="uid://bg1fupnuypr80" path="res://assets/music/heartbeat.mp3" id="8_g2vtq"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hp4bs"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+energy_multiplier = 0.6
+
+[sub_resource type="Sky" id="Sky_g2vtq"]
+sky_material = SubResource("ProceduralSkyMaterial_hp4bs")
+
+[sub_resource type="Environment" id="Environment_2fvbb"]
+background_mode = 2
+sky = SubResource("Sky_g2vtq")
+tonemap_mode = 2
+glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yyx1r"]
 resource_name = "Material.002"
@@ -1899,6 +1915,9 @@ bg_color = Color(0.6, 0.59607846, 0.5372549, 1)
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_xo3ru")
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_2fvbb")
+
 [node name="mesh" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 
@@ -2270,3 +2289,8 @@ value = 100.0
 rounded = true
 
 [node name="AudioListener3D" type="AudioListener3D" parent="."]
+visible = false
+
+[node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_g2vtq")
+volume_db = -10.0

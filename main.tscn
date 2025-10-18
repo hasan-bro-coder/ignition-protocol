@@ -1,11 +1,15 @@
-[gd_scene load_steps=37 format=3 uid="uid://v3f0b8top42v"]
+[gd_scene load_steps=56 format=3 uid="uid://v3f0b8top42v"]
 
 [ext_resource type="Script" uid="uid://leftl3cilry2" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://ci3xnlj38xq77" path="res://scene/player.tscn" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://b1apetmrmtacx" path="res://assets/texture/mouse.png" id="2_lquwl"]
 [ext_resource type="FontFile" uid="uid://8mym5gmjw7bp" path="res://assets/font/BBHSansBogle-Regular.ttf" id="3_5vw27"]
 [ext_resource type="Texture2D" uid="uid://dnkbxqth54h1t" path="res://assets/texture/bomb.png" id="4_kek77"]
-[ext_resource type="PackedScene" uid="uid://mhc6swphx7ab" path="res://scene/map1.tscn" id="7_272bh"]
+[ext_resource type="AudioStream" uid="uid://bqq6amw084pl2" path="res://assets/music/big_explosion.WAV" id="8_5vw27"]
+[ext_resource type="AudioStream" uid="uid://bslki32tcbcb4" path="res://assets/music/bomb_activate.wav" id="9_kek77"]
+[ext_resource type="AudioStream" uid="uid://b8hm63num5m4v" path="res://assets/music/theme.mp3" id="10_4c57u"]
+[ext_resource type="PackedScene" uid="uid://cy4pb6gbefca1" path="res://scene/mapstart.tscn" id="11_dg77c"]
+[ext_resource type="PackedScene" uid="uid://ceu2v7et7trco" path="res://scene/escape_door.tscn" id="11_efxa6"]
 [ext_resource type="Texture2D" uid="uid://4bvg50j3iisd" path="res://assets/texture/smoke.png" id="12_dg77c"]
 
 [sub_resource type="Environment" id="Environment_dg77c"]
@@ -15,6 +19,10 @@ fog_enabled = true
 fog_light_color = Color(0.5000568, 0.54942876, 0.65999347, 1)
 fog_light_energy = 0.38
 
+[sub_resource type="LabelSettings" id="LabelSettings_efxa6"]
+font = ExtResource("3_5vw27")
+font_size = 60
+
 [sub_resource type="LabelSettings" id="LabelSettings_kek77"]
 font = ExtResource("3_5vw27")
 font_size = 30
@@ -23,7 +31,7 @@ font_size = 30
 offsets = PackedFloat32Array(0, 0.5072464, 1)
 colors = PackedColorArray(0.7107411, 0.71074116, 0.7107411, 1, 0.11366529, 0.11366529, 0.113665275, 1, 0, 0, 0, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_tr2v4"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nbrob"]
 gradient = SubResource("Gradient_272bh")
 
 [sub_resource type="Curve" id="Curve_5vw27"]
@@ -31,14 +39,14 @@ _limits = [0.0, 100.0, 0.0, 1.0]
 _data = [Vector2(0, 6.6147842), 0.0, 0.0, 0, 0, Vector2(1, 23.735405), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_m54pe"]
+[sub_resource type="CurveTexture" id="CurveTexture_s48wt"]
 curve = SubResource("Curve_5vw27")
 
 [sub_resource type="Curve" id="Curve_kek77"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9174107, 0.82879376), -1.1927091, -1.1927091, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_tr2v4"]
+[sub_resource type="CurveTexture" id="CurveTexture_8eg3g"]
 curve = SubResource("Curve_kek77")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4c57u"]
@@ -50,29 +58,29 @@ spread = 20.0
 initial_velocity_min = -2.0
 gravity = Vector3(0, 0, 0)
 scale_min = 0.7
-scale_curve = SubResource("CurveTexture_tr2v4")
+scale_curve = SubResource("CurveTexture_8eg3g")
 color = Color(0.6994782, 0.39098406, 0, 1)
-color_ramp = SubResource("GradientTexture1D_tr2v4")
-emission_curve = SubResource("CurveTexture_m54pe")
+color_ramp = SubResource("GradientTexture1D_nbrob")
+emission_curve = SubResource("CurveTexture_s48wt")
 collision_mode = 1
 collision_friction = 0.0
 collision_bounce = 0.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4y55p"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nm8jp"]
 transparency = 1
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("12_dg77c")
 emission_energy_multiplier = 0.24
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_efxa6"]
-material = SubResource("StandardMaterial3D_4y55p")
+material = SubResource("StandardMaterial3D_nm8jp")
 size = Vector2(0.4, 0.4)
 
 [sub_resource type="Gradient" id="Gradient_dg77c"]
 offsets = PackedFloat32Array(0, 0.5072464, 1)
 colors = PackedColorArray(0.7107411, 0.71074116, 0.7107411, 1, 0.11366529, 0.11366529, 0.113665275, 1, 0, 0, 0, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_b7koy"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_a8uov"]
 gradient = SubResource("Gradient_dg77c")
 
 [sub_resource type="Curve" id="Curve_ycdy4"]
@@ -80,14 +88,14 @@ _limits = [0.0, 100.0, 0.0, 1.0]
 _data = [Vector2(0, 21.121925), 0.0, 0.0, 0, 0]
 point_count = 1
 
-[sub_resource type="CurveTexture" id="CurveTexture_yvcfn"]
+[sub_resource type="CurveTexture" id="CurveTexture_3qrm0"]
 curve = SubResource("Curve_ycdy4")
 
 [sub_resource type="Curve" id="Curve_w48qg"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9174107, 0.82879376), -1.1927091, -1.1927091, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_ulb22"]
+[sub_resource type="CurveTexture" id="CurveTexture_8cmpy"]
 curve = SubResource("Curve_w48qg")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vivmo"]
@@ -100,33 +108,33 @@ spread = 20.0
 initial_velocity_max = 2.0
 gravity = Vector3(0, 0, 0)
 scale_min = 0.7
-scale_curve = SubResource("CurveTexture_ulb22")
+scale_curve = SubResource("CurveTexture_8cmpy")
 color = Color(0.6994782, 0.39098406, 0, 1)
-color_ramp = SubResource("GradientTexture1D_b7koy")
-emission_curve = SubResource("CurveTexture_yvcfn")
+color_ramp = SubResource("GradientTexture1D_a8uov")
+emission_curve = SubResource("CurveTexture_3qrm0")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1e552"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_maic7"]
 transparency = 1
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("12_dg77c")
 emission_energy_multiplier = 0.24
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_2cqfq"]
-material = SubResource("StandardMaterial3D_1e552")
+material = SubResource("StandardMaterial3D_maic7")
 size = Vector2(0.4, 0.4)
 
 [sub_resource type="Curve" id="Curve_272bh"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8415178, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_f87vc"]
+[sub_resource type="CurveTexture" id="CurveTexture_gxtc8"]
 curve = SubResource("Curve_272bh")
 
 [sub_resource type="Gradient" id="Gradient_5vw27"]
 offsets = PackedFloat32Array(0, 0.6666667)
 colors = PackedColorArray(0.30692267, 0.3069227, 0.3069227, 1, 0, 0, 0, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_m54pe"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ggx5u"]
 gradient = SubResource("Gradient_5vw27")
 
 [sub_resource type="Curve" id="Curve_4c57u"]
@@ -134,7 +142,7 @@ _limits = [0.0, 3.1185265, 0.0, 1.0]
 _data = [Vector2(0, 1.4856958), 0.0, 0.0, 0, 0, Vector2(1, 3.1185265), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_qke4h"]
+[sub_resource type="CurveTexture" id="CurveTexture_djmdr"]
 curve = SubResource("Curve_4c57u")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_efxa6"]
@@ -142,26 +150,129 @@ initial_velocity_min = -1.0
 initial_velocity_max = 1.0
 gravity = Vector3(0, 9.8, 0)
 scale_min = 0.0
-scale_curve = SubResource("CurveTexture_qke4h")
-color_ramp = SubResource("GradientTexture1D_m54pe")
-alpha_curve = SubResource("CurveTexture_f87vc")
+scale_curve = SubResource("CurveTexture_djmdr")
+color_ramp = SubResource("GradientTexture1D_ggx5u")
+alpha_curve = SubResource("CurveTexture_gxtc8")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v1o6u"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ktlba"]
 transparency = 1
 vertex_color_use_as_albedo = true
 
 [sub_resource type="SphereMesh" id="SphereMesh_dg77c"]
-material = SubResource("StandardMaterial3D_v1o6u")
+material = SubResource("StandardMaterial3D_ktlba")
 radius = 0.1
 height = 0.2
 radial_segments = 16
 rings = 8
+
+[sub_resource type="Gradient" id="Gradient_kek77"]
+colors = PackedColorArray(0.7238105, 0.56047326, 3.85046e-07, 1, 0.99999994, 0.3102455, 0.0989889, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jhqah"]
+gradient = SubResource("Gradient_kek77")
+
+[sub_resource type="Curve" id="Curve_efxa6"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 2), 0.0, 0.0, 0, 0, Vector2(1, 0.9416342), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_hbge8"]
+curve = SubResource("Curve_efxa6")
+
+[sub_resource type="Curve" id="Curve_dg77c"]
+_data = [Vector2(0, 0.035019398), 0.0, 0.0, 0, 0, Vector2(0.25304878, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_j6qpx"]
+curve = SubResource("Curve_dg77c")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ycdy4"]
+emission_shape = 1
+emission_sphere_radius = 10.0
+direction = Vector3(0, -1, 0)
+spread = 90.0
+initial_velocity_min = 8.0
+initial_velocity_max = 16.0
+gravity = Vector3(0, 5, 0)
+scale_min = 0.5
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_j6qpx")
+color = Color(1, 0.73333335, 0, 1)
+color_ramp = SubResource("GradientTexture1D_jhqah")
+emission_curve = SubResource("CurveTexture_hbge8")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ylaqv"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_w48qg"]
+material = SubResource("StandardMaterial3D_ylaqv")
+radius = 5.0
+height = 10.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="Curve" id="Curve_vivmo"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.64329267, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_7420f"]
+curve = SubResource("Curve_vivmo")
+
+[sub_resource type="Curve" id="Curve_2cqfq"]
+_data = [Vector2(0, 0.035019398), 0.0, 0.0, 0, 0, Vector2(0.25304878, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_6e6hi"]
+curve = SubResource("Curve_2cqfq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yaehf"]
+emission_shape = 1
+emission_sphere_radius = 10.0
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 8.0
+gravity = Vector3(0, 5, 0)
+scale_min = 0.5
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_6e6hi")
+color = Color(0.30692267, 0.3069227, 0.3069227, 1)
+alpha_curve = SubResource("CurveTexture_7420f")
 
 [node name="main" type="Node3D"]
 script = ExtResource("1_1bvp3")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_dg77c")
+
+[node name="intro" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="ColorRect" type="ColorRect" parent="intro"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07815645, 0.07815645, 0.07815645, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="intro"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Floor 1"
+label_settings = SubResource("LabelSettings_efxa6")
+metadata/_edit_use_anchors_ = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -193,10 +304,10 @@ texture = ExtResource("4_kek77")
 expand_mode = 1
 
 [node name="Player" parent="." instance=ExtResource("1_ig7tw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.586169, 2.543789, 20.564606)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3778095, 2.543789, 3.968773)
 
 [node name="cache" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -15.086599, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5469947, -19.456047, 0)
 
 [node name="flame" type="GPUParticles3D" parent="cache"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3491357, 0.04654094, 0)
@@ -225,4 +336,72 @@ randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_efxa6")
 draw_pass_1 = SubResource("SphereMesh_dg77c")
 
-[node name="Map1" parent="." instance=ExtResource("7_272bh")]
+[node name="fire" type="GPUParticles3D" parent="cache"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.275421, -2.4354935, 0.98516655)
+emitting = false
+amount = 12
+lifetime = 3.0
+one_shot = true
+speed_scale = 3.0
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_ycdy4")
+draw_pass_1 = SubResource("SphereMesh_w48qg")
+
+[node name="smoke2" type="GPUParticles3D" parent="cache"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.275421, 0, 0)
+emitting = false
+amount = 12
+lifetime = 5.0
+one_shot = true
+speed_scale = 3.0
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_yaehf")
+draw_pass_1 = SubResource("SphereMesh_w48qg")
+
+[node name="fire" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.275421, 0, 0)
+emitting = false
+amount = 12
+lifetime = 3.0
+one_shot = true
+speed_scale = 3.0
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_ycdy4")
+draw_pass_1 = SubResource("SphereMesh_w48qg")
+
+[node name="smoke" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.275421, 0, 0)
+emitting = false
+amount = 12
+lifetime = 5.0
+one_shot = true
+speed_scale = 3.0
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_yaehf")
+draw_pass_1 = SubResource("SphereMesh_w48qg")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_5vw27")
+volume_db = -20.0
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_kek77")
+volume_db = -10.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0, 51.1811, -6.382347)
+
+[node name="theme" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_4c57u")
+volume_db = -20.0
+
+[node name="EscapeDoor" parent="." instance=ExtResource("11_efxa6")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 29.251411, 0, 3.1200752)
+visible = false
+
+[node name="Mapstart" parent="." instance=ExtResource("11_dg77c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0116119385, -4.7683716e-07, 0.017541885)

@@ -10,10 +10,6 @@ extends Node3D
 	and escape before time runs out."
 ]
 
-# Optional: assign 3 textures in the inspector (one per section)
-@export var section_images: Array[TextureRect] = [
-	$Control/TextureRect,
-]
 
 # Scene to switch to when Start is pressed (assign your main gameplay scene)
 @export var game_scene: PackedScene = preload("uid://djftlwq6w442j")
@@ -47,6 +43,7 @@ func _ready() -> void:
 	_update_ui()
 
 func _update_ui() -> void:
+	$AudioStreamPlayer.play()
 	# clamp index
 	_index = clamp(_index, 0, sections_text.size() - 1)
 	# update text
@@ -56,8 +53,11 @@ func _update_ui() -> void:
 	match _index:
 		0:
 			$Control/TextureRect.show()
+			$Control/TextureRect2.hide()
 		1:
 			$Control/TextureRect.hide()
+			$Control/TextureRect3.hide()
+			$Control/TextureRect4.hide()
 			$Control/TextureRect2.show()
 		2:
 			$Control/TextureRect2.hide()
